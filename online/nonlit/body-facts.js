@@ -76,9 +76,17 @@ export function cleanFacts(value,input){
 export async function factsDigest(project,facts){return digest({project:cleanProject(project),facts:cleanFacts(facts,project)});}
 export function bindings(p,facts,record){
  const r=record||facts.records[0];
+ // Match a quote to one dated, usable version. Never pair a withdrawn draft
+ // with the filename of a newer receipt, or infer a missing attachment.
+ const latest=rows=>[...rows].sort((a,b)=>(a.date||'').localeCompare(b.date||'')).at(-1);
+ const file=latest((r.materials||[]).filter(m=>['received','confirmed','partial'].includes(m.status)&&m.excerpt));
+ const last=latest(r.history||[]);
+ const missing=(r.materials||[]).filter(m=>m.status==='missing').map(m=>m.name).join('、');
  return {company:p.company,counterparty:p.counterparty,contact:p.contact,reviewer:p.reviewer,project:p.project,cutoff:p.cutoff,date:p.date,
   currency:p.currency,project_amount:money(p.amount),rate:p.rate+'%',years:String(p.years),
   record_id:r.id,title:r.title,owner:r.owner,record_date:r.date,status:states[r.status],amount:r.amount===null?'未涉及金额':money(r.amount/100),detail:r.detail,question:r.question,
+  file:file?.name||'',file_version:file?.version||'',excerpt:file?.excerpt||'',missing,
+  actor:last?.actor||'',action_date:last?.date||'',action:last?.action||'',action_note:last?.detail||'',
   task_end:{ma:'交割',finance:'提款',compliance:'本轮整改复核'}[p.domain],
   operating_object:p.variant==='software'?'软件许可、客户部署及维护工单':'设备、客户寄存件及维护工单',
   scope:facts.records.map(x=>x.title).join('、'),

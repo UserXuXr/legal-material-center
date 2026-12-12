@@ -17,9 +17,18 @@ export function businessPages(input) {
     y+=10;
   };
   lines(d.title,24,34,true);
-  for(const block of businessBlocks(d)){
+  const blocks=businessBlocks(d);
+  for(const [index,block] of blocks.entries()){
     if(block.type!=="table"){
-      if(block.type==="heading"&&y+80>bottom)next();
+      if(block.type==="heading"){
+        // Keep short questions with their answer and short emails with their headers.
+        let needed=wrapText(block.text,right-left,18).length*29+10;
+        for(let j=index+1;j<blocks.length&&blocks[j].type==='paragraph';j++){
+          needed+=wrapText(blocks[j].text,right-left,16).length*25+10;
+          if(d.kind!=='email')break;
+        }
+        if(y+Math.max(80,needed<=bottom-72?needed:80)>bottom)next();
+      }
       lines(block.text,block.type==="heading"?18:16,block.type==="heading"?29:25,block.type==="heading");
       continue;
     }

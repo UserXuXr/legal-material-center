@@ -18,6 +18,14 @@ python3 -I tools/curate-nonlit-authoring.py inbox/library
 
 写法单元在私有库 `authoring/writing-units.json`，不会进入网站构建。正文使用素材写法及业务记录方式，主体、金额、日期、事项状态从本案事实绑定；来源案件的实体、具体数字、真实法源及法律结论不搬入新案。维护入口脚本 `python3 -I tools/curate-nonlit-authoring.py <素材库目录>` 依据已复核的选段重建素材单元。新增任意原件尚不支持自动语义仿写，需先复核、抽象槽位并检查适用文种。
 
+## 匹配规则与原件版本
+
+每个写法单元可用 match_any 指定业务关键词数组。合成时须同时符合业务门类、事项主题、文种、状态，以及至少一个关键词。关键词匹配事项名称、说明和相关材料名称，撤回件与未取得件的文件名不参与匹配。扫描件还要在 catalog 的 text_provenance.reviewed_quotes 中记录核对过的 unit_id、quote_sha256、source_start 及页码。未经核对的 OCR 片段不能用于正文。
+
+file、file_version 和 excerpt 取自同一份含摘录的有效回件，优先使用日期最新的一份。actor、action_date、action 和 action_note 对应最近一次经办记录。missing 只列未取得的材料。缺少引用值时跳过该写法。邮件日期取事项和关联记录的最晚日期，示例邮件时刻和邮箱是模拟值。政策稿不附个案材料，调查记录按日期列出经办过程。
+
+批量页的“载入业务细节三案示例”使用 `online/public/examples/nonlit-review-batch.json`。示例均为虚构，需要本机配置好相应文种的复核库。单独运行 `node tests/nonlit-review.mjs` 可使用合成测试数据验证匹配逻辑。完整正文端到端测试还需要本地复核语料。
+
 ## 事实及篇幅
 
 `nonlit-facts/2` 是逐案底稿：每项有id、topic、title、owner、date、status、amount、detail和question。amount采用整数分；未涉及或未登记金额时用null，实际零金额保留0。project_id必须匹配；日期不得晚于资料截止日。同案不同轮换使用同一底稿，轮换不改变金额、状态或发生时间。实际案件应提交实际底稿；单案空白时明确使用 synthetic-scenario 示例，不伪装成资料提取所得。

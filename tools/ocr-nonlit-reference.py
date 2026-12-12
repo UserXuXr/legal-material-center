@@ -18,7 +18,7 @@ def enrich(root,plan,executable,work):
   for page in sorted(pages):
    target=folder/('page-'+str(page))
    if m['extension']=='.pdf':
-    subprocess.run(['/opt/homebrew/bin/pdftoppm','-f',str(page),'-l',str(page),'-scale-to','2000','-singlefile','-png',str(original),str(target)],check=True,capture_output=True,timeout=60);image=target.with_suffix('.png')
+    subprocess.run(['pdftoppm','-f',str(page),'-l',str(page),'-scale-to','2000','-singlefile','-png',str(original),str(target)],check=True,capture_output=True,timeout=60);image=target.with_suffix('.png')
    elif m['extension'] in ['.png','.jpg','.jpeg']:image=original
    else:raise ValueError('OCR仅支持PDF或图像')
    result=subprocess.run([str(executable.resolve()),str(image)],check=True,capture_output=True,text=True,timeout=60)

@@ -2,6 +2,8 @@
 
 ## 本地非诉正文合成
 
+业务细节示例见 `examples/nonlit-review-batch.json`。三案的主体和事项均为虚构。已收件摘录、撤回旧稿、待补件及历史动作会影响选句和各文种附表。完整合成需要本机的已复核素材库。
+
 批量页可直接导入 `nonlit-compose-batch/2` 案件清单，或调用 `compose_nonlit_batch`。每案提供 project、facts、options及可选keys。多案必须逐案提供 `nonlit-facts/2` 事实底稿，不按名称批量复制示例。示例为 `examples/nonlit-body-batch.json`，页面有“载入非诉正文示例”。
 
 `POST /__nonlit_library/compose` 使用已定位的素材正文写法适配事实，返回冻结的 `material-batch/1` business输入，再调用原有制作流程。离线也可执行 `node tools/compose-nonlit-batch.mjs 案件清单.json 输出.batch.json`。此功能当前仅在本地服务提供，线上静态站点未部署素材服务。

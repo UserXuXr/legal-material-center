@@ -15,8 +15,10 @@ export async function loadAuthoringCorpus(root){
  const p=newProject(),slots=new Set(Object.keys(bindings(p,defaultFacts(p))));
  for(const raw of data.units){
   if(!raw||typeof raw.id!=='string'||ids.has(raw.id)||!/^[a-f0-9]{64}$/.test(raw.source_id)||typeof raw.pattern!=='string'||raw.pattern.length>6000||!raw.pattern.trim()||typeof raw.quote!=='string'||!Number.isInteger(raw.source_start)||raw.source_start<0)throw Error('正文写法单元无效');ids.add(raw.id);
+  if(raw.match_any!==undefined&&(!Array.isArray(raw.match_any)||!raw.match_any.length||raw.match_any.length>30||raw.match_any.some(k=>typeof k!=='string'||!k.trim()||k.length>60)))throw Error('业务关键词无效：'+raw.id);
   const m=byId.get(raw.source_id);if(!m)throw Error('原件不存在：'+raw.source_id);
   if(m.disposition!=='included'||m.review_status==='avoid')continue;
+  if(m.status?.startsWith('ocr_')&&!m.text_provenance?.reviewed_quotes?.some(q=>q.unit_id===raw.id&&q.quote_sha256===raw.quote_sha256&&q.source_start===raw.source_start))throw Error('扫描件摘录尚未复核：'+raw.id);
   let text=cache.get(m.id);if(text===undefined){const file=path.resolve(root,m.text_file);if(file!==path.resolve(root,'texts',m.id+'.txt'))throw Error('文本层路径无效');text=await fs.readFile(file,'utf8');cache.set(m.id,text);}
   if(text.slice(raw.source_start,raw.source_start+raw.quote.length)!==raw.quote||sha(raw.quote)!==raw.quote_sha256)throw Error('正文原文定位失效：'+raw.id+' / '+m.name+'，须重新提取复核，不能沿用旧素材');
   const slotNames=[...raw.pattern.matchAll(/\{\{([a-z_]+)\}\}/g)].map(m=>m[1]);if(!slotNames.length||slotNames.some(k=>!slots.has(k)))throw Error('素材存在未知或缺失事实槽位：'+raw.id);

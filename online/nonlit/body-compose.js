@@ -26,9 +26,12 @@ export function cleanBodyGeneration(g){
 }
 
 function render(pattern,values){
- return pattern.replace(/\{\{([a-z_]+)\}\}/g,(_,key)=>{if(!(key in values))throw Error('素材包含未知事实槽位：'+key);return values[key];});
+ return pattern.replace(/\{\{([a-z_]+)\}\}/g,(_,key)=>{if(!(key in values))throw Error('素材包含未知事实槽位：'+key);return values[key];}).replace(/([。！？]”)。/g,'$1');
 }
-function sourceEligible(u,kind,p,r){
+function sourceEligible(u,kind,p,r,values){
+ // Narrow subject-specific units even when two records share the same topic.
+ if(u.match_any&&!u.match_any.some(k=>[r.title,r.detail,...(r.materials||[]).filter(m=>!['withdrawn','missing'].includes(m.status)).map(m=>m.name)].some(t=>t.includes(k))))return false;
+ if([...u.pattern.matchAll(/\{\{([a-z_]+)\}\}/g)].some(([,key])=>values[key]===''))return false;
  if(!u.kinds.includes(kind)||!u.domains.some(d=>d==='*'||d===p.domain)||!u.topics.some(t=>t==='*'||t===r.topic))return false;
  if(u.statuses&&!u.statuses.some(s=>s==='*'||s===r.status))return false;
  if(u.pattern.includes('{{amount}}')&&r.amount===null)return false;
@@ -42,14 +45,15 @@ export async function composeBodyPack(input,corpus,options={}){
  const requested=options.keys||plan.documents.map(docKey);
  if(!Array.isArray(requested)||!requested.length||requested.some(k=>!plan.documents.some(d=>docKey(d)===k))||new Set(requested).size!==requested.length)throw Error('所选非诉文种无效或重复');
  const choose=(kind,r,docId,trace,role='body')=>{
-  let candidates=corpus.units.filter(u=>sourceEligible(u,kind,p,r));
+  const values=bindings(p,facts,r);
+  let candidates=corpus.units.filter(u=>sourceEligible(u,kind,p,r,values));
   if(!candidates.length)throw Error('正文素材不足：'+kind+' / '+r.topic+'；请补充该文种素材或调整事实事项');
   candidates=candidates.sort((a,b)=>(used.get(a.id)||0)-(used.get(b.id)||0)||Number(b.preferred)-Number(a.preferred)||a.id.localeCompare(b.id));
   const localUsed=usedInDocument.get(docId)||new Map();
-  const preferred=new Set(options.chosen||[]),score=u=>(localUsed.get(u.id)||0)*1000+(used.get(u.id)||0)*3-(preferred.has(u.source_id)?30:u.preferred?1:0)-(u.topics.includes(r.topic)?8:0)-(u.domains.includes(p.domain)?3:0);
+  const preferred=new Set(options.chosen||[]),score=u=>(localUsed.get(u.id)||0)*1000+(used.get(u.id)||0)*3-(preferred.has(u.source_id)?30:u.preferred?1:0)-(u.topics.includes(r.topic)?8:0)-(u.domains.includes(p.domain)?3:0)-(u.match_any?18:0);
   const ordered=[...candidates].sort((a,b)=>score(a)-score(b)||hash(p.id+docId+r.id+edition+a.id+role)-hash(p.id+docId+r.id+edition+b.id+role));
-  const unit=ordered.find(u=>role==='basis'||!usedText.has(render(u.pattern,bindings(p,facts,r))));if(!unit)throw Error('正文素材已不足以避免整段重复：'+docId+' / '+r.id);
-  const text=render(unit.pattern,bindings(p,facts,r));
+  const unit=ordered.find(u=>role==='basis'||!usedText.has(render(u.pattern,values)));if(!unit)throw Error('正文素材已不足以避免整段重复：'+docId+' / '+r.id);
+  const text=render(unit.pattern,values);
   usedText.add(text);used.set(unit.id,(used.get(unit.id)||0)+1);localUsed.set(unit.id,(localUsed.get(unit.id)||0)+1);usedInDocument.set(docId,localUsed);
   trace.push({unit_id:unit.id,source_id:unit.source_id,name:unit.source_name,source_start:unit.source_start,quote_sha256:unit.quote_sha256,record_id:r.id,role});return {text,unit};
  };
@@ -73,7 +77,17 @@ export async function composeBodyPack(input,corpus,options={}){
   }else if(key==='email'){
    d.messages=rs.map((r,i)=>{
     const {text,unit}=choose('email',r,d.id,trace),role=unit.voice==='legal'?p.reviewer:unit.voice==='finance'?'财务经办':unit.voice==='records'?'项目资料员':p.contact;
-    return {from:role+' <'+(unit.voice||'project')+'@example.invalid>',to:(role===p.reviewer?p.contact:p.reviewer)+' <recipient@example.invalid>',cc:i%3===0?r.owner+' <department@example.invalid>':'',date:r.date+'T'+(i%2?'16:35:00':'09:20:00')+'+08:00',subject:r.id+' / '+r.title,body:text,attachments:[],deliveryRecord:''};
+    // A reply cannot predate the material or action it is describing.
+    const sent=[r.date,...(r.history||[]).map(h=>h.date),...(r.materials||[]).filter(m=>m.status!=='missing').map(m=>m.date).filter(Boolean)].sort().at(-1);
+    const ownerAddress=r.owner+' <team.'+hash(p.id+r.owner).toString(36)+'@example.invalid>';
+    const minutes=hash(p.id+r.id+sent)%540;
+    const time=[9+Math.floor(minutes/60),minutes%60].map(n=>String(n).padStart(2,'0')).join(':');
+    const recipient=role===p.reviewer?p.contact:p.reviewer;
+    const direct=unit.pattern.includes('{{owner}}')&&text.startsWith(r.owner);
+    return {from:role+' <'+(unit.voice||'project')+'@example.invalid>',
+     to:direct?ownerAddress:recipient+' <'+(recipient===p.contact?'business':'legal')+'@example.invalid>',
+     cc:direct?'':i%3===0?ownerAddress:'',date:sent+'T'+time+':00+08:00',
+     subject:r.id+' / '+r.title,body:text,attachments:[],deliveryRecord:''};
    });d.messages.sort((a,b)=>a.date.localeCompare(b.date));
   }else if(d.kind==='ledger'&&key!=='index'){
    d.fields.basis=choose('ledger',rs[0],d.id,trace,'basis').text;
@@ -83,6 +97,10 @@ export async function composeBodyPack(input,corpus,options={}){
    d.fields.basis=choose('index',rs[0],d.id,trace,'basis').text;
   }else{
    // Each paragraph is a source-derived unit, adapted to a specific frozen matter.
+   if(key==='policy'){
+    d.title=p.project+'第三方作业与记录管理制度工作稿';
+    d.fields.scope='适用事项为'+rs.map(r=>r.title).join('、');
+   }
    if(key==='terms')d.blocks.push(para(choose('terms-intro',rs[0],d.id,trace,'lead').text));
    const selected=options.density==='standard'?rs.slice(0,Math.max(3,Math.ceil(rs.length*.7))):rs;
    for(const r of selected){
@@ -90,7 +108,10 @@ export async function composeBodyPack(input,corpus,options={}){
    }
   }
   if(d.kind==='ledger'&&key!=='index')attachLedgerRecords(d,rs);
-  else if(key!=='index'&&key!=='email')d.blocks.push(...supportingBlocks(key,rs));
+  else if(key!=='index'&&key!=='email'){
+   const referenced=new Set(trace.filter(t=>t.role==='body').map(t=>t.record_id));
+   d.blocks.push(...supportingBlocks(key,rs.filter(r=>referenced.has(r.id))));
+  }
   const cleaned=cleanBusiness(d);documents.push(cleaned);meta.push({document_id:d.id,after_chars:chars(cleaned),document_hash:await digest(cleaned),fragments:trace});
  }
  const index=documents.find(d=>docKey(d)==='index');

@@ -67,7 +67,7 @@ def extract(path):
   if len(wb.worksheets)>20:status='partial'
   wb.close();units={'sheets':sheets,'rows':sum(s['extracted_rows'] for s in sheets)}
  elif ext=='.pdf':
-  result=subprocess.run(['/opt/homebrew/bin/pdftotext','-layout','-f','1','-l','300',str(path),'-'],capture_output=True,timeout=40)
+  result=subprocess.run(['pdftotext','-layout','-f','1','-l','300',str(path),'-'],capture_output=True,timeout=40)
   if result.returncode:raise ValueError('PDF文本层提取失败')
   text=result.stdout.decode('utf-8',errors='replace');lines=text.splitlines()
   units={'extracted_pages':text.count('\f')}
