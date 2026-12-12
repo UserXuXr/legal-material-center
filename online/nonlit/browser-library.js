@@ -16,6 +16,10 @@ export function publicLibrary(){
       quote_sha256:await digest(new Blob([row.pattern]))};
   })).then(async units=>({units,hash:await digest(rows)}));
 }
+export async function publicPanelData(){
+  const {units}=await publicLibrary();
+  return [{writing:{units:units.length}},{profiles:units}];
+}
 export async function composeInBrowser(request){
   const corpus=await publicLibrary();
   if(request?.schema_version==='nonlit-compose-batch/2')return composeBodyBatch(request,corpus);

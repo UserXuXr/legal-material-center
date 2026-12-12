@@ -7,7 +7,7 @@ const extractionLabel={ok:'文本层可读',partial:'文本层部分提取',need
 export function useLibrary(){
  const [stats,setStats]=useState(null),[profiles,setProfiles]=useState([]),[error,setError]=useState(''),[revision,setRevision]=useState(0);
  useEffect(()=>{let active=true;
- const load=onlineMode?import('./browser-library.js').then(m=>m.publicLibrary()).then(({units})=>[{writing:{units:units.length}},units]):Promise.all([libraryRequest('stats'),libraryRequest('profiles')]);
+ const load=onlineMode?import('./browser-library.js').then(m=>m.publicPanelData()):Promise.all([libraryRequest('stats'),libraryRequest('profiles')]);
  load.then(([s,p])=>{if(active){setStats(s);setProfiles(p.profiles);setError('');}}).catch(e=>{if(active)setError(e.message);});return()=>{active=false;};},[revision]);
  return {stats,profiles,error,reload:()=>setRevision(r=>r+1)};
 }

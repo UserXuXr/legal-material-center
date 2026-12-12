@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import {publicLibrary,composeInBrowser,topicLabels,kindLabels} from '../online/nonlit/browser-library.js';
+import {publicPanelData,publicLibrary,composeInBrowser,topicLabels,kindLabels} from '../online/nonlit/browser-library.js';
 import {newProject} from '../online/nonlit/model.js';
 import {bodyBatchRequest} from '../online/nonlit/body-compose.js';
 import {validateRequest} from '../online/shared/adapters.js';
@@ -10,6 +10,9 @@ globalThis.fetch=()=>{throw Error('Static composition cannot call a service');};
 try{
  const corpus=await publicLibrary();
  assert(corpus.units.length>=307);
+ const [stats,view]=await publicPanelData();
+ assert.equal(stats.writing.units,view.profiles.length);
+ assert(view.profiles.some(u=>u.kinds.includes('interview')&&u.match_any?.includes('域名')));
  const rows=JSON.parse(await fs.readFile('online/nonlit/writing.json','utf8'));
  for(const row of rows){
   assert(Object.keys(row).every(k=>['kinds','topics','statuses','domains','match_any','voice','pattern'].includes(k)));
