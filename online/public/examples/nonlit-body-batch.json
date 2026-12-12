@@ -1,0 +1,585 @@
+{
+  "schema_version": "nonlit-compose-batch/2",
+  "batch_id": "nonlit-body-incoming-demo",
+  "name": "新增业务原件正文与历史记录示例",
+  "cases": [
+    {
+      "project": {
+        "schema_version": "nonlit-project/1",
+        "id": "nonlit-demo-ma",
+        "domain": "ma",
+        "project": "澄岳设备与业务收购",
+        "company": "澄岳精密制造有限公司",
+        "counterparty": "浔川产业投资有限公司",
+        "contact": "徐知禾",
+        "reviewer": "许望舒",
+        "date": "2026-12-11",
+        "cutoff": "2026-12-08",
+        "amount": 32000000,
+        "rate": 5.2,
+        "years": 5,
+        "variant": "manufacturing",
+        "currency": "CNY"
+      },
+      "facts": {
+        "schema_version": "nonlit-facts/2",
+        "project_id": "nonlit-demo-ma",
+        "origin": "synthetic-scenario",
+        "records": [
+          {
+            "id": "AS-017",
+            "topic": "scope",
+            "title": "租入设备与客户寄存件",
+            "owner": "资产管理部",
+            "date": "2026-11-26",
+            "status": "pending",
+            "detail": "现场或系统中可见，不等于全部归公司所有；采购附页和第三方文件仍有缺口。",
+            "question": "清单上的对象都是公司自己的吗？",
+            "amount": 256000000,
+            "materials": [
+              {
+                "id": "MA-M01",
+                "name": "AS-017_现场设备及寄存件.xlsx",
+                "date": "2026-11-26",
+                "version": "现场导出A版",
+                "status": "received",
+                "excerpt": "A区压装机登记为租入，采购栏为空；B区夹具列为客户寄存。合计栏包含自有、租入及寄存项目，原表没有分别小计。"
+              },
+              {
+                "id": "MA-M02",
+                "name": "AS-017_设备签收附页.pdf",
+                "date": null,
+                "version": "原件待调",
+                "status": "missing",
+                "excerpt": ""
+              }
+            ],
+            "history": [
+              {
+                "id": "MA-H01",
+                "date": "2026-11-26",
+                "actor": "资产经办",
+                "action": "从现场清单导出",
+                "detail": "沿用旧资产编码；客户寄存项目仍放在同一工作表。"
+              },
+              {
+                "id": "MA-H02",
+                "date": "2026-12-01",
+                "actor": "档案员",
+                "action": "回收采购附页",
+                "detail": "找到采购正文，未找到设备签收附页；租入项目另找行政部。"
+              }
+            ]
+          },
+          {
+            "id": "CU-011",
+            "topic": "consent",
+            "title": "重要客户的服务承接回复",
+            "owner": "销售部",
+            "date": "2026-11-29",
+            "status": "received",
+            "detail": "客户项目经理支持服务连续，并保留历史问题索赔；回复未附授权证明，正式承接范围未确认。",
+            "question": "客户当时怎么说的，能把后半段一起讲讲吗？",
+            "amount": null
+          },
+          {
+            "id": "PAY-03",
+            "topic": "payment",
+            "title": "预收款退款指令撤销重发",
+            "owner": "财务部",
+            "date": "2026-11-30",
+            "status": "pending",
+            "detail": "原指令因收款信息不全被撤销，重发件沿用项目号；仅收到银行受理，未取得最终到账结果。",
+            "question": "原单和重发单是怎么对应的，钱到底到没到？",
+            "amount": 38400000,
+            "materials": [
+              {
+                "id": "MA-M03",
+                "name": "PAY-03_退款办理记录.pdf",
+                "date": "2026-11-30",
+                "version": "重发件",
+                "status": "partial",
+                "excerpt": "本次登记人民币384,000.00元。原申请因收款信息不全撤回，重发件沿用原项目号；仅附银行受理页。"
+              },
+              {
+                "id": "MA-M04",
+                "name": "PAY-03_最终到账回单.pdf",
+                "date": null,
+                "version": "尚未回收",
+                "status": "missing",
+                "excerpt": ""
+              }
+            ],
+            "history": [
+              {
+                "id": "MA-H03",
+                "date": "2026-11-29",
+                "actor": "财务出纳",
+                "action": "撤回原申请",
+                "detail": "撤回记录保留，金额未另计作第二笔退款。"
+              },
+              {
+                "id": "MA-H04",
+                "date": "2026-11-30",
+                "actor": "财务出纳",
+                "action": "补正收款信息并重发",
+                "detail": "项目号未变，银行受理后仍待最终结果。"
+              }
+            ]
+          },
+          {
+            "id": "IP-02",
+            "topic": "rights",
+            "title": "控制程序及合作开发文件",
+            "owner": "研发部",
+            "date": "2026-12-01",
+            "status": "pending",
+            "detail": "维护人员能够运行和修改现有程序，合作开发与第三方许可的完整附件尚未找齐。",
+            "question": "现在能运行的程序，相关权利文件都在吗？",
+            "amount": null
+          },
+          {
+            "id": "HR-08",
+            "topic": "personnel",
+            "title": "交接参会人与人员安排",
+            "owner": "人力资源部",
+            "date": "2026-12-04",
+            "status": "draft",
+            "detail": "参会名单包含员工和合作服务商，个别安排仍在讨论；未取得所有人员单独签署的文件。",
+            "question": "来开交接会的人都是什么身份，个人安排后来谈过没有？",
+            "amount": null
+          },
+          {
+            "id": "DOC-02",
+            "topic": "version",
+            "title": "正文与附页版本对应",
+            "owner": "档案室",
+            "date": "2026-12-02",
+            "status": "pending",
+            "detail": "同名可编辑稿和扫描件的末页不同；保管人只确认发件日期，尚未确认替代关系。",
+            "question": "两份同名文件的末页不一样，后来找谁核过？",
+            "amount": null
+          },
+          {
+            "id": "OPS-06",
+            "topic": "ordinary",
+            "title": "例行保养与晚班交接",
+            "owner": "运营部",
+            "date": "2026-12-03",
+            "status": "completed",
+            "detail": "正常服务继续进行，晚班记录次日上午补齐，业务时间与补记时间分别留存。",
+            "question": "那天正常业务有没有停，交接记录什么时候补的？",
+            "amount": 5440000
+          },
+          {
+            "id": "GOV-01",
+            "topic": "authorization",
+            "title": "项目会议与专项授权",
+            "owner": "董事会办公室",
+            "date": "2026-11-27",
+            "status": "pending",
+            "detail": "通知和议案已归档；一位参会人通过邮件反馈，正式表决页尚未收齐。",
+            "question": "会议以后您实际拿到了哪些文件？",
+            "amount": null,
+            "materials": [
+              {
+                "id": "MA-M05",
+                "name": "GOV-01_议案与会议通知.pdf",
+                "date": "2026-11-27",
+                "version": "会前稿",
+                "status": "received",
+                "excerpt": "议案分列交易事项、签署权限及章程修改。通知与议案已归档；本件不含正式表决页。"
+              },
+              {
+                "id": "MA-M06",
+                "name": "GOV-01_专项表决及授权页.pdf",
+                "date": null,
+                "version": "待收回",
+                "status": "missing",
+                "excerpt": ""
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "edition": 1
+      }
+    },
+    {
+      "project": {
+        "schema_version": "nonlit-project/1",
+        "id": "nonlit-demo-finance",
+        "domain": "finance",
+        "project": "江屿服务扩张融资",
+        "company": "江屿软件服务有限公司",
+        "counterparty": "浔川商业银行股份有限公司",
+        "contact": "顾言之",
+        "reviewer": "林砚秋",
+        "date": "2026-12-11",
+        "cutoff": "2026-12-08",
+        "amount": 18000000,
+        "rate": 5.2,
+        "years": 5,
+        "variant": "software",
+        "currency": "CNY"
+      },
+      "facts": {
+        "schema_version": "nonlit-facts/2",
+        "project_id": "nonlit-demo-finance",
+        "origin": "synthetic-scenario",
+        "records": [
+          {
+            "id": "BUD-05",
+            "topic": "budget",
+            "title": "资金来源与用途拆分",
+            "owner": "资金部",
+            "date": "2026-11-26",
+            "status": "draft",
+            "detail": "项目预算包括拟融资和自筹投入，历史经营支出另表列示；本轮额度仍在沟通，未实际提款。",
+            "question": "预算里哪些是拟借款，哪些是自筹？",
+            "amount": 2340000000,
+            "materials": [
+              {
+                "id": "FI-M01",
+                "name": "BUD-05_资金来源用途.xlsx",
+                "date": "2026-11-26",
+                "version": "讨论稿",
+                "status": "draft",
+                "excerpt": "项目预算人民币23,400,000.00元，其中拟融资18,000,000.00元，自筹5,400,000.00元。历史经营支出不列入本表，尚未提款。"
+              }
+            ]
+          },
+          {
+            "id": "DB-02",
+            "topic": "debt",
+            "title": "存量贷款余额回收",
+            "owner": "资金部",
+            "date": "2026-11-28",
+            "status": "pending",
+            "detail": "部门台账填列余额，另有部分偿还指令；银行最终结果与余额对账尚未取得。",
+            "question": "这笔旧债的余额怎么来的，还款指令后有没有结果？",
+            "amount": 576000000,
+            "materials": [
+              {
+                "id": "FI-M02",
+                "name": "DB-02_存量借款分笔表.xlsx",
+                "date": "2026-11-28",
+                "version": "部门回收版",
+                "status": "received",
+                "excerpt": "余额登记人民币5,760,000.00元。同一合同号分列多次提款；偿还申请与余额尚未逐笔勾稽。零余额行仍保留原担保合同号。"
+              },
+              {
+                "id": "FI-M03",
+                "name": "DB-02_银行余额确认.pdf",
+                "date": null,
+                "version": "待银行回复",
+                "status": "missing",
+                "excerpt": ""
+              }
+            ],
+            "history": [
+              {
+                "id": "FI-H01",
+                "date": "2026-11-28",
+                "actor": "资金经办",
+                "action": "回收部门借款表",
+                "detail": "保留各笔合同号及提款日，没有把同号记录合并成一行。"
+              },
+              {
+                "id": "FI-H02",
+                "date": "2026-12-02",
+                "actor": "财务经办",
+                "action": "补交还款申请清单",
+                "detail": "申请日期与交易日期分列，银行最终处理结果未随附。"
+              }
+            ]
+          },
+          {
+            "id": "SEC-03",
+            "topic": "security",
+            "title": "应收与软件许可权益",
+            "owner": "资产管理部",
+            "date": "2026-11-29",
+            "status": "pending",
+            "detail": "旧卡片采用简称，银行仅回复收到解除申请，未确认全部范围或办理完成。",
+            "question": "解除申请发出以后，银行实际回了什么？",
+            "amount": 216000000,
+            "materials": [
+              {
+                "id": "FI-M04",
+                "name": "SEC-03_旧负担卡片.pdf",
+                "date": "2026-11-29",
+                "version": "扫描副本",
+                "status": "partial",
+                "excerpt": "卡片采用旧简称，列示关联合同。银行回信仅记“已收到解除申请”，无办理完成或具体覆盖范围的确认。"
+              }
+            ]
+          },
+          {
+            "id": "AC-01",
+            "topic": "account",
+            "title": "收付款账户安排",
+            "owner": "资金部",
+            "date": "2026-11-30",
+            "status": "received",
+            "detail": "已取得开户信息；新的控制安排还缺银行书面确认，尚未据此发送正式提款通知。",
+            "question": "现在拿到的是开户信息，还是也确认了账户安排？",
+            "amount": null,
+            "history": [
+              {
+                "id": "FI-H03",
+                "date": "2026-11-30",
+                "actor": "资金部",
+                "action": "回收开户信息",
+                "detail": "开户名称与项目公司一致；新的控制安排尚待银行书面确认，未据此发送提款通知。"
+              }
+            ]
+          },
+          {
+            "id": "CF-04",
+            "topic": "cashflow",
+            "title": "经营回款与指标输入",
+            "owner": "财务部",
+            "date": "2026-12-01",
+            "status": "pending",
+            "detail": "业务按项目关单日登记，财务按会计期间确认；正常采购和人员开支未从月末余额中全部扣出。",
+            "question": "月末数和业务表的日期为什么对不上？",
+            "amount": 324000000
+          },
+          {
+            "id": "DOC-02",
+            "topic": "version",
+            "title": "正文与附页版本对应",
+            "owner": "档案室",
+            "date": "2026-12-02",
+            "status": "pending",
+            "detail": "同名可编辑稿和扫描件的末页不同；保管人只确认发件日期，尚未确认替代关系。",
+            "question": "两份同名文件的末页不一样，后来找谁核过？",
+            "amount": null
+          },
+          {
+            "id": "OPS-06",
+            "topic": "ordinary",
+            "title": "例行维护与值班交接",
+            "owner": "运营部",
+            "date": "2026-12-03",
+            "status": "completed",
+            "detail": "正常服务继续进行，晚班记录次日上午补齐，业务时间与补记时间分别留存。",
+            "question": "那天正常业务有没有停，交接记录什么时候补的？",
+            "amount": 3060000
+          },
+          {
+            "id": "GOV-01",
+            "topic": "authorization",
+            "title": "项目会议与专项授权",
+            "owner": "董事会办公室",
+            "date": "2026-11-27",
+            "status": "pending",
+            "detail": "通知和议案已归档；一位参会人通过邮件反馈，正式表决页尚未收齐。",
+            "question": "会议以后您实际拿到了哪些文件？",
+            "amount": null
+          }
+        ]
+      },
+      "options": {
+        "edition": 1
+      }
+    },
+    {
+      "project": {
+        "schema_version": "nonlit-project/1",
+        "id": "nonlit-demo-compliance",
+        "domain": "compliance",
+        "project": "禾川第三方维护与账号核查",
+        "company": "禾川设备服务有限公司",
+        "counterparty": "浔川集团合规部",
+        "contact": "程予川",
+        "reviewer": "沈知微",
+        "date": "2026-12-11",
+        "cutoff": "2026-12-08",
+        "amount": 9600000,
+        "rate": 5.2,
+        "years": 5,
+        "variant": "manufacturing",
+        "currency": "CNY"
+      },
+      "facts": {
+        "schema_version": "nonlit-facts/2",
+        "project_id": "nonlit-demo-compliance",
+        "origin": "synthetic-scenario",
+        "records": [
+          {
+            "id": "ACC-01",
+            "topic": "access",
+            "title": "临时维护账号与到期撤销",
+            "owner": "信息部",
+            "date": "2026-11-26",
+            "status": "pending",
+            "detail": "临时服务曾使用共享账号；现仅取得撤销申请，最终停用与权限回查记录尚缺。",
+            "question": "这个账号谁用过，撤销以后有没有回查？",
+            "amount": null,
+            "materials": [
+              {
+                "id": "CO-M04",
+                "name": "ACC-01_临时账号撤销申请.pdf",
+                "date": "2026-11-26",
+                "version": "申请副本",
+                "status": "received",
+                "excerpt": "申请撤销临时维护账号；本页为提出申请的记录，不含系统最终停用及权限回查结果。"
+              },
+              {
+                "id": "CO-M05",
+                "name": "ACC-01_系统停用及回查结果.pdf",
+                "date": null,
+                "version": "待回收",
+                "status": "missing",
+                "excerpt": ""
+              }
+            ],
+            "history": [
+              {
+                "id": "CO-H03",
+                "date": "2026-11-26",
+                "actor": "服务对接人",
+                "action": "提交临时账号撤销申请",
+                "detail": "申请范围按服务批次填写，历史共享使用的人员范围仍待核。"
+              },
+              {
+                "id": "CO-H04",
+                "date": "2026-12-03",
+                "actor": "信息部经办",
+                "action": "查询最终停用记录",
+                "detail": "本轮尚未回收结果，保留申请状态，不据工单关闭推定账号全部失效。"
+              }
+            ]
+          },
+          {
+            "id": "LOG-03",
+            "topic": "log",
+            "title": "导出重试与实际输出",
+            "owner": "信息部",
+            "date": "2026-11-28",
+            "status": "pending",
+            "detail": "第一次导出超时，随后重试；两份文件覆盖期间重叠，成功输出结果未与事件逐一对应。",
+            "question": "两条导出记录是两次输出，还是重跑了一次？",
+            "amount": null,
+            "materials": [
+              {
+                "id": "CO-M01",
+                "name": "LOG-03_第一次导出任务.txt",
+                "date": "2026-11-28",
+                "version": "超时任务记录",
+                "status": "received",
+                "excerpt": "请求窗口09:00至11:00；任务结果标记超时，不能据请求范围判定实际已输出内容。"
+              },
+              {
+                "id": "CO-M02",
+                "name": "LOG-03_重试输出目录.xlsx",
+                "date": "2026-11-28",
+                "version": "重试结果副本",
+                "status": "partial",
+                "excerpt": "重试窗口10:30至12:00，与前次请求有重叠。结果目录未提供逐条成功输出标识。"
+              }
+            ],
+            "history": [
+              {
+                "id": "CO-H01",
+                "date": "2026-11-28",
+                "actor": "系统值班员",
+                "action": "导出超时后重试",
+                "detail": "原任务未删，重试生成不同文件；两份文件不能直接相加作为操作次数。"
+              },
+              {
+                "id": "CO-H02",
+                "date": "2026-12-02",
+                "actor": "信息部经办",
+                "action": "补取任务与输出对应关系",
+                "detail": "取得任务列表，实际输出与原业务事件的逐条对应仍待核。"
+              }
+            ]
+          },
+          {
+            "id": "VND-02",
+            "topic": "vendor",
+            "title": "合同方与实际服务团队",
+            "owner": "采购部",
+            "date": "2026-11-29",
+            "status": "pending",
+            "detail": "合同由总包签署，到场人员由合作团队提供；服务附件未列全人员和实际接触范围。",
+            "question": "合同上的单位和到场的人为什么不一样？",
+            "amount": 5760000,
+            "materials": [
+              {
+                "id": "CO-M03",
+                "name": "VND-02_服务合同与人员附页.pdf",
+                "date": "2026-11-29",
+                "version": "合同正文及部分附件",
+                "status": "partial",
+                "excerpt": "合同方为总包单位，人员附页仅列岗位；实际到场团队另见工单，未列全接触资料范围。"
+              }
+            ]
+          },
+          {
+            "id": "PAY-04",
+            "topic": "payment",
+            "title": "维护费用与验收日期",
+            "owner": "财务部",
+            "date": "2026-11-30",
+            "status": "pending",
+            "detail": "付款登记早于验收表签署，合同含预付款节点，验收表可能后补；实际服务范围仍需工单印证。",
+            "question": "付款早于验收表，是预付还是后来补的表？",
+            "amount": 8640000
+          },
+          {
+            "id": "TR-05",
+            "topic": "training",
+            "title": "培训参加与运行抽查",
+            "owner": "合规部",
+            "date": "2026-12-04",
+            "status": "completed",
+            "detail": "签到和补训材料已提供，但未覆盖全部临时人员；后续运行抽查尚未完成。",
+            "question": "培训名单收齐以后，有没有看过大家实际怎么做？",
+            "amount": null
+          },
+          {
+            "id": "DOC-02",
+            "topic": "version",
+            "title": "正文与附页版本对应",
+            "owner": "档案室",
+            "date": "2026-12-02",
+            "status": "pending",
+            "detail": "同名可编辑稿和扫描件的末页不同；保管人只确认发件日期，尚未确认替代关系。",
+            "question": "两份同名文件的末页不一样，后来找谁核过？",
+            "amount": null
+          },
+          {
+            "id": "OPS-06",
+            "topic": "ordinary",
+            "title": "例行保养与晚班交接",
+            "owner": "运营部",
+            "date": "2026-12-03",
+            "status": "completed",
+            "detail": "正常服务继续进行，晚班记录次日上午补齐，业务时间与补记时间分别留存。",
+            "question": "那天正常业务有没有停，交接记录什么时候补的？",
+            "amount": 1632000
+          },
+          {
+            "id": "GOV-01",
+            "topic": "authorization",
+            "title": "项目会议与专项授权",
+            "owner": "董事会办公室",
+            "date": "2026-11-27",
+            "status": "pending",
+            "detail": "通知和议案已归档；一位参会人通过邮件反馈，正式表决页尚未收齐。",
+            "question": "会议以后您实际拿到了哪些文件？",
+            "amount": null
+          }
+        ]
+      },
+      "options": {
+        "edition": 1
+      }
+    }
+  ]
+}

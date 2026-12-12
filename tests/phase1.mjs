@@ -77,13 +77,14 @@ passed('中断作业可继续；同一实例并发调用被拒绝');
 
 const registered=[];let registrationError;
 const binding=registerAgentTools({registerTool:tool=>{registered.push(tool);}}, {stage:async r=>({batch_id:r.batch_id}),run:async()=>({status:'succeeded'}),status:async()=>({status:'partial'}),retry:async()=>({status:'succeeded'}),export:async()=>({status:'download_requested',forge_received:false})}, e=>registrationError=e);
-await new Promise(resolve=>setTimeout(resolve,0));assert.equal(registered.length,8);assert.equal(new Set(registered.map(t=>t.name)).size,8);
+await new Promise(resolve=>setTimeout(resolve,0));assert.equal(registered.length,9);assert.equal(new Set(registered.map(t=>t.name)).size,9);
 assert(registered.every(tool=>typeof tool.description==='string'&&tool.description.length>0));
 assert.equal((await registered.find(t=>t.name==='get_job_status').execute({batch_id:'x'})).status,'partial');
 assert.equal((await registered.find(t=>t.name==='export_package').execute({batch_id:'x',profile:'candidate'})).forge_received,false);
+assert.equal((await registered.find(t=>t.name==='compose_nonlit_batch').execute({schema_version:'nonlit-compose-batch/2',batch_id:'nonlit',name:'非诉',cases:[]})).batch_id,'nonlit');
 binding.dispose();assert.equal(registrationError,undefined);
 registerAgentTools({registerTool:()=>{throw Error('拒绝注册');}},{},e=>registrationError=e);await new Promise(resolve=>setTimeout(resolve,0));assert.match(registrationError.message,/拒绝注册/);
-passed('四模块共用8个Agent工具；同步注册失败可报告，下载不冒充回收');
+passed('9个Agent工具含非诉正文合成；同步注册失败可报告，下载不冒充回收');
 
 const runs=svgTextRuns('<svg xmlns="http://www.w3.org/2000/svg"><defs><text>隐藏</text></defs><g transform="translate(10,20) scale(2)"><text x="3" y="4" font-size="10">中文&amp;金额</text></g></svg>',DOMParser);
 assert.equal(runs.length,1);assert.equal(runs[0].x,16);assert.equal(runs[0].y,28);assert.equal(runs[0].size,20);assert.equal(runs[0].text,'中文&金额');

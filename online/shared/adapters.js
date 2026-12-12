@@ -10,6 +10,11 @@ export async function prepareDocument(doc) {
   }
   if(doc.engine==='business'){
     const model=await import('../business/model.js');const document=model.cleanBusiness(payload.document);
+    if(payload.authoring?.schema_version==='nonlit-body-authoring/2'){
+      const {factsDigest}=await import('../nonlit/body-facts.js'),a=payload.authoring;
+      if(a.project_id!==a.project?.id||a.document?.document_id!==doc.document_id||await factsDigest(a.project,a.facts)!==a.facts_hash)throw Error('非诉文书的冻结事实关联无效，请重新合成');
+      if(!a.document.edited&&await digest(document)!==a.document.document_hash)throw Error('非诉正文与冻结输入不一致，请重新合成或明确标为人工编辑');
+    }
     if(doc.formats.some(f=>!model.formatsFor(document).includes(f)))throw Error('本类业务文书不支持所选格式');
     return {document,model};
   }
@@ -72,7 +77,10 @@ export async function renderMaterial(doc, dependencies={}) {
   const base=`Reference/${doc.document_id}/r${doc.revision}/${safeName(doc.title)}`;
   if(doc.engine==='business'){
     const files=[];
-    for(const format of doc.formats)files.push({format,path:base+'.'+format,blob:await prepared.model.businessFile(prepared.document,format),page_count:null,text_layer:format==='docx'?'editable-document':'structured-data',template_id:'business-'+prepared.document.kind+'-v1',template_version:'1.0.0'});
+    for(const format of doc.formats){
+      const pdf=format==='pdf'?await (await import('../business/pages.js')).businessPDF(prepared.document,dependencies):null;
+      files.push({format,path:base+'.'+format,blob:pdf?pdf.blob:await prepared.model.businessFile(prepared.document,format),page_count:pdf?pdf.page_count:null,text_layer:format==='pdf'?'svg-text':format==='docx'?'editable-document':'structured-data',template_id:'business-'+prepared.document.kind+'-v1',template_version:'1.1.0'});
+    }
     return files;
   }
   if(doc.engine==='contracts') {
@@ -204,7 +212,7 @@ export async function capabilities() {
   const {documentTemplates,imageTemplates,domains}=await import('../materials/catalog.js');
   return {schema_version:BATCH_SCHEMA,renderer_version:RENDER_VERSION,entry:'batch/',limits:{documents:500},
     pdf_modes:['searchable','image'],pdf_note:'保留原版面并叠加实际SVG文字；底图图片内文字不包括在文字层。合同仅支持DOCX。',
-    engines:{scans:{formats:['pdf','png','jpg'],payload:{scan:'scan-document/1：来源原字节、SHA256、扫描参数与逐页手写批注'},limits:{source_bytes:12582912,pages:30,dpi:[100,150,200]},scope_note:'扫描PDF无文字层；DOCX为浏览器重排。源文件及参数进入私有制作记录，业务包只放输出扫描件。'},screenshots:{formats:['png'],templates:['reference','loan','labor','sale','group'],payload:{project:'Screenshot Legal Studio schema_version 1.0完整项目'},limits:{messages:100,participants:20,cases:100},scope_note:'合成聊天截图；标注和项目配置进入制作记录包，业务材料包仅包含PNG。统一批次不支持scan外观。'},documents:{formats:['docx','pdf','png','svg'],domains,templates:documentTemplates,payload:{document:'legal-document/1'},scope_note:'专用字段与可编辑正文；不推断法律结论，证件类为资料记载页，不冒充真实原件'},images:{formats:['pdf','png','svg','docx'],templates:imageTemplates,payload:{image:'legal-image/1'},scope_note:'聊天、网页、考勤、流程图为带合成标识的生成示例；DOCX为内容转录。实际截图使用original接收'},original:{formats:['pdf','docx','png','jpg','jpeg','txt','md'],payload:{original:'original-document/1：base64原字节、大小、SHA256及来源声明'},max_file_bytes:12582912,scope_note:'原格式、原字节交付；不OCR、不自动脱敏，不自动接受或拒绝Word修订，不进行格式转换。来源与脱敏状态为用户声明，不代表工作台核实。新producer须由后端显式接入'},business:{formats:['docx','xlsx','csv'],templates:business,payload:{document:'business-document/1完整文书；台账金额使用整数分'},pipeline_route:{producer:'native',tool:'node tools/render-native-business.mjs',note:'当前Reference管线普通文书和台账使用本地native生成。浏览器业务模块导出的真实producer为business；启用该路线需后端扩展producer契约，不伪装为其他模块。'}},finance:{formats:['pdf','png','svg','xlsx','csv'],kinds:['invoice','receipt','statement','voucher'],payload:{project:'财务工作台完整version 1方案',kind:'材料种类',transaction_id:'非流水必填，匹配project.transactions[].id',stage:'invoice或payment；凭证使用',voucher_variant:'ledger或business；凭证使用'}},
+    engines:{scans:{formats:['pdf','png','jpg'],payload:{scan:'scan-document/1：来源原字节、SHA256、扫描参数与逐页手写批注'},limits:{source_bytes:12582912,pages:30,dpi:[100,150,200]},scope_note:'扫描PDF无文字层；DOCX为浏览器重排。源文件及参数进入私有制作记录，业务包只放输出扫描件。'},screenshots:{formats:['png'],templates:['reference','loan','labor','sale','group'],payload:{project:'Screenshot Legal Studio schema_version 1.0完整项目'},limits:{messages:100,participants:20,cases:100},scope_note:'合成聊天截图；标注和项目配置进入制作记录包，业务材料包仅包含PNG。统一批次不支持scan外观。'},documents:{formats:['docx','pdf','png','svg'],domains,templates:documentTemplates,payload:{document:'legal-document/1'},scope_note:'专用字段与可编辑正文；不推断法律结论，证件类为资料记载页，不冒充真实原件'},images:{formats:['pdf','png','svg','docx'],templates:imageTemplates,payload:{image:'legal-image/1'},scope_note:'聊天、网页、考勤、流程图为带合成标识的生成示例；DOCX为内容转录。实际截图使用original接收'},original:{formats:['pdf','docx','png','jpg','jpeg','txt','md'],payload:{original:'original-document/1：base64原字节、大小、SHA256及来源声明'},max_file_bytes:12582912,scope_note:'原格式、原字节交付；不OCR、不自动脱敏，不自动接受或拒绝Word修订，不进行格式转换。来源与脱敏状态为用户声明，不代表工作台核实。新producer须由后端显式接入'},business:{formats:['docx','pdf','xlsx','csv'],templates:business,payload:{document:'business-document/1完整文书；台账金额使用整数分'},pipeline_route:{producer:'native',tool:'node tools/render-native-business.mjs',note:'当前Reference管线普通文书和台账使用本地native生成。浏览器业务模块导出的真实producer为business；启用该路线需后端扩展producer契约，不伪装为其他模块。'}},finance:{formats:['pdf','png','svg','xlsx','csv'],kinds:['invoice','receipt','statement','voucher'],payload:{project:'财务工作台完整version 1方案',kind:'材料种类',transaction_id:'非流水必填，匹配project.transactions[].id',stage:'invoice或payment；凭证使用',voucher_variant:'ledger或business；凭证使用'}},
       rights:{formats:['pdf','png','svg'],templates:kinds.map(k=>({id:k.id,name:k.name,views:k.views,fields:schema[k.id]})),payload:{record:'权属工作台RecordItem',view:'对应类型支持的文书视图'}},
       contracts:{formats:['docx'],templates:templates.map(t=>({id:t.id,title:t.title,version:t.version,fields:fields(t)})),payload:{draft:'合同工作台完整schema 1案件快照；可通过get_template获取完整示例'}},
       certificates:{formats:['pdf','png','svg'],templates:certificates.map(t=>({id:t.id,title:t.title,revision:t.revision,fields:t.fields,medium:t.medium,scope_note:t.scope_note})),pending_templates:['CMMI专用参考版式'],payload:{project:'企业证照完整version 1填写方案'}}},

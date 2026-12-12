@@ -1,7 +1,7 @@
 export const BATCH_SCHEMA = 'material-batch/1';
-export const RENDER_VERSION = 'material-render/1.3.0';
+export const RENDER_VERSION = 'material-render/1.4.0';
 export const ENGINES = ['finance','rights','contracts','certificates','business','documents','images','original','screenshots','scans'];
-export const ENGINE_FORMATS={scans:['pdf','png','jpg'],screenshots:['png'],finance:['pdf','png','svg','xlsx','csv'],rights:['pdf','png','svg'],contracts:['docx'],certificates:['pdf','png','svg'],business:['docx','xlsx','csv'],documents:['docx','pdf','png','svg'],images:['pdf','png','svg','docx'],original:['pdf','docx','png','jpg','jpeg','txt','md']};
+export const ENGINE_FORMATS={scans:['pdf','png','jpg'],screenshots:['png'],finance:['pdf','png','svg','xlsx','csv'],rights:['pdf','png','svg'],contracts:['docx'],certificates:['pdf','png','svg'],business:['docx','pdf','xlsx','csv'],documents:['docx','pdf','png','svg'],images:['pdf','png','svg','docx'],original:['pdf','docx','png','jpg','jpeg','txt','md']};
 const copy = value => structuredClone(value);
 export function canonical(value) {
   if (Array.isArray(value)) return '[' + value.map(canonical).join(',') + ']';
@@ -182,6 +182,8 @@ export class BatchRunner {
       }
       for(const doc of batch.documents){const record=doc.artifacts?.find(file=>file.scan_record)?.scan_record;if(doc.engine==='scans'&&record)zip.file(`扫描记录/${doc.document_id}-r${doc.revision}.json`,JSON.stringify(record,null,2));}
       zip.file('冻结输入.json',JSON.stringify({schema_version:BATCH_SCHEMA,batch_id:batch.batch_id,name:batch.name,documents:batch.documents.map(({input_digest,status,attempts,artifacts,error,...doc})=>doc)},null,2));
+      const authoring=batch.documents.filter(d=>d.payload?.authoring?.schema_version==='nonlit-body-authoring/2').map(d=>({document_id:d.document_id,revision:d.revision,...d.payload.authoring}));
+      if(authoring.length)zip.file('非诉正文来源与事实.json',JSON.stringify({documents:authoring},null,2));
       const {observedFinancialLedgers}=await import('./finance-data.js');
       zip.file('observed_financial_ledgers.json',JSON.stringify(await observedFinancialLedgers(batch),null,2));
     }

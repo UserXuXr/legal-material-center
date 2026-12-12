@@ -10,3 +10,8 @@ dist/
 /node_modules
 
 /online/public/scan-assets/pdfjs/
+
+# Local Reference library and private exports
+/inbox/
+*.batch.json
+*.authoring.json

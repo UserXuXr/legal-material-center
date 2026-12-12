@@ -1,5 +1,13 @@
 [
   {
+    "id": "nonlit",
+    "name": "非诉材料合成",
+    "subtitle": "并购、融资与合规监管",
+    "description": "共用案件信息，合成尽调问答、访谈邮件、交割担保与整改材料，逐份编辑并导出原生文件。",
+    "documents": ["通用与业务特色", "成套文书及台账", "融资测算"],
+    "outputs": "Word · 可检索PDF · Excel · 材料包"
+  },
+  {
     "id": "batch",
     "name": "批量制作",
     "subtitle": "Agent 与人工共用的制件入口",

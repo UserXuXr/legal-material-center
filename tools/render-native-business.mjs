@@ -25,9 +25,9 @@ try {
   if (
     !formats.length ||
     new Set(formats).size !== formats.length ||
-    formats.some((f) => !formatsFor(document).includes(f))
+    formats.some((f) => f === "pdf" || !formatsFor(document).includes(f))
   )
-    throw Error("输出格式不匹配");
+    throw Error("输出格式不匹配；此native入口提供Word及台账，PDF请使用浏览器工作台或渲染适配器");
   const sha = (b) => createHash("sha256").update(b).digest("hex"),
     root = path.resolve(args.output),
     files = [];

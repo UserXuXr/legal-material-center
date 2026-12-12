@@ -1,0 +1,971 @@
+{
+  "schema_version": "nonlit-compose-batch/2",
+  "batch_id": "nonlit-dec12-field-review",
+  "name": "品牌收购、扩建融资与外销核查（虚构样例）",
+  "cases": [
+    {
+      "project": {
+        "schema_version": "nonlit-project/1",
+        "id": "dec12-ma",
+        "domain": "ma",
+        "project": "栖楠家居品牌收购",
+        "company": "栖楠家居制造有限公司",
+        "counterparty": "临江家品投资有限公司",
+        "contact": "常予",
+        "reviewer": "宁雯",
+        "date": "2026-12-11",
+        "cutoff": "2026-12-08",
+        "amount": 26800000,
+        "rate": 4.35,
+        "years": 4,
+        "variant": "manufacturing",
+        "currency": "CNY"
+      },
+      "facts": {
+        "schema_version": "nonlit-facts/2",
+        "project_id": "dec12-ma",
+        "origin": "synthetic-scenario",
+        "records": [
+          {
+            "id": "MA-01",
+            "topic": "rights",
+            "title": "商城域名过户",
+            "owner": "电商部",
+            "amount": null,
+            "status": "pending",
+            "date": "2026-11-18",
+            "question": "上周店铺已经切到新服务器，域名也过了吗？",
+            "detail": "商城已改解析，过户工单因缺原注册人确认退回。旧许可的终止日留空。",
+            "materials": [
+              {
+                "id": "MA-01-A",
+                "name": "商城域名工单.pdf",
+                "date": "2026-11-29",
+                "version": "退件页",
+                "status": "received",
+                "excerpt": "qn-home.example 的解析已生效。注册人变更申请退回，续费提醒仍发原邮箱。"
+              },
+              {
+                "id": "MA-01-B",
+                "name": "注册人变更完成回执",
+                "date": null,
+                "version": "",
+                "status": "missing",
+                "excerpt": ""
+              }
+            ],
+            "history": [
+              {
+                "id": "MA-01-H",
+                "date": "2026-12-01",
+                "actor": "平台专员",
+                "action": "复查注册商后台",
+                "detail": "联系人改成了值班邮箱，注册人显示的还是原运营商。"
+              },
+              {
+                "id": "MA-01-PRE",
+                "date": "2026-11-28",
+                "actor": "运维组",
+                "action": "切换解析",
+                "detail": "夜间切换后抽测下单和退款，均能回到订单页。"
+              }
+            ]
+          },
+          {
+            "id": "MA-02",
+            "topic": "rights",
+            "title": "杉叶图形商标",
+            "owner": "品牌部",
+            "amount": null,
+            "status": "pending",
+            "date": "2026-11-19",
+            "question": "床架和收纳盒现在能一起换包装吗？",
+            "detail": "许可附件仅列床架，收纳盒图样仍在设计稿中。旧包装库存四百套。",
+            "materials": [
+              {
+                "id": "MA-02-A",
+                "name": "杉叶许可清单.pdf",
+                "date": "2026-11-19",
+                "version": "附件甲",
+                "status": "received",
+                "excerpt": "图样 S-7，指定商品为木制床架，使用位置为外箱和说明书。"
+              },
+              {
+                "id": "MA-02-B",
+                "name": "收纳盒许可补页",
+                "date": null,
+                "version": "",
+                "status": "missing",
+                "excerpt": ""
+              }
+            ],
+            "history": [
+              {
+                "id": "MA-02-H",
+                "date": "2026-12-02",
+                "actor": "包装主管",
+                "action": "盘点印版",
+                "detail": "收纳盒只出了电子样，印厂没有开版。"
+              }
+            ]
+          },
+          {
+            "id": "MA-03",
+            "topic": "rights",
+            "title": "联合开发的快拆扣图纸",
+            "owner": "工程部",
+            "amount": null,
+            "status": "pending",
+            "date": "2026-11-20",
+            "question": "合作款的扣件能直接拿给外厂做吗？",
+            "detail": "双方联合试制快拆扣。底座图由栖楠带入，卡舌改图形成于联合试验，外厂报价仍按旧版。",
+            "materials": [
+              {
+                "id": "MA-03-A",
+                "name": "扣件试制纪要.docx",
+                "date": "2026-11-20",
+                "version": "试制四版",
+                "status": "received",
+                "excerpt": "K4 卡舌仅供两厂内部打样，外发加工另议。"
+              },
+              {
+                "id": "MA-03-B",
+                "name": "合作方外发加工同意函",
+                "date": null,
+                "version": "",
+                "status": "missing",
+                "excerpt": ""
+              },
+              {
+                "id": "MA-03-OLD",
+                "name": "扣件试制纪要.docx",
+                "date": "2026-11-12",
+                "version": "已撤回初稿",
+                "status": "withdrawn",
+                "excerpt": "早期提案拟由代工点自行试装，讨论后撤回。"
+              }
+            ],
+            "history": [
+              {
+                "id": "MA-03-H",
+                "date": "2026-12-03",
+                "actor": "试制组长",
+                "action": "核对外发邮件",
+                "detail": "对方回的是同意试装，没提把图发给第三家。"
+              }
+            ]
+          },
+          {
+            "id": "MA-04",
+            "topic": "rights",
+            "title": "折叠支架专利变更",
+            "owner": "知识产权组",
+            "amount": null,
+            "status": "pending",
+            "date": "2026-11-21",
+            "question": "名册里两次变更，是转了两次吗？",
+            "detail": "登记簿复印件只有首页。两张变更通知中，一张换了代理机构，另一张涉及专利权人。",
+            "materials": [
+              {
+                "id": "MA-04-A",
+                "name": "支架变更通知合并件.pdf",
+                "date": "2026-11-21",
+                "version": "通知两页",
+                "status": "received",
+                "excerpt": "第一张变更代理机构，第二张将原权利人变更为栖楠。"
+              },
+              {
+                "id": "MA-04-B",
+                "name": "登记簿完整副本",
+                "date": null,
+                "version": "",
+                "status": "missing",
+                "excerpt": ""
+              }
+            ],
+            "history": [
+              {
+                "id": "MA-04-H",
+                "date": "2026-12-04",
+                "actor": "专利流程员",
+                "action": "核对变更栏",
+                "detail": "登记簿后面还有一页，现有扫描件没扫到。"
+              }
+            ]
+          },
+          {
+            "id": "MA-05",
+            "topic": "personnel",
+            "title": "花名册跨店调岗",
+            "owner": "人事部",
+            "amount": null,
+            "status": "confirmed",
+            "date": "2026-11-22",
+            "question": "北店调到南店那位师傅怎么在表上占两行？",
+            "detail": "调出、调入两张工作表均包含工号 W16。排班只安排南店安装岗。",
+            "materials": [
+              {
+                "id": "MA-05-A",
+                "name": "门店异动.xlsx",
+                "date": "2026-11-22",
+                "version": "十一月锁定版",
+                "status": "received",
+                "excerpt": "W16，北店调出日为十一月十五日，南店次日接收，工号沿用。"
+              }
+            ],
+            "history": [
+              {
+                "id": "MA-05-H",
+                "date": "2026-12-05",
+                "actor": "排班员",
+                "action": "合并门店名单",
+                "detail": "两条都是同一个人，前一条到十五日为止，十六日起在南店。"
+              }
+            ]
+          },
+          {
+            "id": "MA-06",
+            "topic": "consent",
+            "title": "经销客户年度返利",
+            "owner": "渠道部",
+            "amount": 86000000,
+            "status": "pending",
+            "date": "2026-11-23",
+            "question": "排名第一的经销商说要扣返利，表里扣了吗？",
+            "detail": "销售额含未抵扣的季度返利。经销商同意继续配送，存量返利由谁结算仍待回复。",
+            "materials": [
+              {
+                "id": "MA-06-A",
+                "name": "大客户销售排名.xlsx",
+                "date": "2026-11-23",
+                "version": "一至十月累计",
+                "status": "received",
+                "excerpt": "南岸店销售额八十六万元，占渠道销售额百分之十，返利另算。"
+              },
+              {
+                "id": "MA-06-B",
+                "name": "经销商返利承接回函",
+                "date": null,
+                "version": "",
+                "status": "missing",
+                "excerpt": ""
+              }
+            ],
+            "history": [
+              {
+                "id": "MA-06-H",
+                "date": "2026-12-06",
+                "actor": "渠道会计",
+                "action": "复核签约名称",
+                "detail": "款从总部汇来，合同上盖的是南岸店的章。"
+              }
+            ]
+          },
+          {
+            "id": "MA-07",
+            "topic": "authorization",
+            "title": "签约代表转授权",
+            "owner": "董事会办公室",
+            "amount": null,
+            "status": "pending",
+            "date": "2026-11-24",
+            "question": "签字的人和委托书上不是同一位，后来有补过手续吗？",
+            "detail": "委托书仅列项目总监。签收页由招商主管代签，未见转授权原件。",
+            "materials": [
+              {
+                "id": "MA-07-A",
+                "name": "项目委托书.pdf",
+                "date": "2026-11-24",
+                "version": "签署件",
+                "status": "received",
+                "excerpt": "委托项目总监接收文件并确认交接清单。"
+              },
+              {
+                "id": "MA-07-B",
+                "name": "转授权书",
+                "date": null,
+                "version": "",
+                "status": "missing",
+                "excerpt": ""
+              }
+            ],
+            "history": [
+              {
+                "id": "MA-07-H",
+                "date": "2026-12-07",
+                "actor": "项目秘书",
+                "action": "调阅签收页",
+                "detail": "项目总监出差期间由招商主管签收，档案袋里没有第二份授权。"
+              }
+            ]
+          },
+          {
+            "id": "MA-08",
+            "topic": "version",
+            "title": "增资补充协议的认购方",
+            "owner": "档案室",
+            "amount": 240000000,
+            "status": "received",
+            "date": "2026-11-25",
+            "question": "历史增资表为什么新旧两列都有二百四十万？",
+            "detail": "补充协议把原两方合计二百四十万元改为一方认购，总额没变。",
+            "materials": [
+              {
+                "id": "MA-08-A",
+                "name": "增资补充协议.pdf",
+                "date": "2026-11-25",
+                "version": "双方签署版",
+                "status": "received",
+                "excerpt": "临江家品投资有限公司承接原两笔认购，合计二百四十万元。"
+              }
+            ],
+            "history": [
+              {
+                "id": "MA-08-H",
+                "date": "2026-12-08",
+                "actor": "档案员",
+                "action": "查对协议编号",
+                "detail": "两张表用的是同一个增资编号，后表换了认购方。"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "edition": 3
+      }
+    },
+    {
+      "project": {
+        "schema_version": "nonlit-project/1",
+        "id": "dec12-finance",
+        "domain": "finance",
+        "project": "云岫冷链二期扩建",
+        "company": "云岫冷链仓储有限公司",
+        "counterparty": "西洄商业银行股份有限公司",
+        "contact": "何临",
+        "reviewer": "罗韵",
+        "date": "2026-12-11",
+        "cutoff": "2026-12-08",
+        "amount": 12500000,
+        "rate": 4.35,
+        "years": 4,
+        "variant": "manufacturing",
+        "currency": "CNY"
+      },
+      "facts": {
+        "schema_version": "nonlit-facts/2",
+        "project_id": "dec12-finance",
+        "origin": "synthetic-scenario",
+        "records": [
+          {
+            "id": "FIN-01",
+            "topic": "budget",
+            "title": "分期建设备案预算",
+            "owner": "建设管理部",
+            "amount": 1650000000,
+            "status": "draft",
+            "date": "2026-11-18",
+            "question": "一期设备已经买过了，怎么预算里又见到压缩机？",
+            "detail": "二期投资估算一千六百五十万元，其中设备一千二百五十万元，配套四百万元拟自筹。",
+            "materials": [
+              {
+                "id": "FIN-01-A",
+                "name": "分期预算.xlsx",
+                "date": "2026-11-18",
+                "version": "上会稿",
+                "status": "received",
+                "excerpt": "一期旧机组不动，二期新增两台压缩机，配套费用含保温改造。"
+              },
+              {
+                "id": "FIN-01-B",
+                "name": "设备正式报价",
+                "date": null,
+                "version": "",
+                "status": "missing",
+                "excerpt": ""
+              }
+            ],
+            "history": [
+              {
+                "id": "FIN-01-H",
+                "date": "2026-12-01",
+                "actor": "造价员",
+                "action": "拆分预算",
+                "detail": "旧机组拆移费已从新购清单删去，保留在一期维修账。"
+              }
+            ]
+          },
+          {
+            "id": "FIN-02",
+            "topic": "debt",
+            "title": "旧借据提前还款",
+            "owner": "资金部",
+            "amount": 320000000,
+            "status": "pending",
+            "date": "2026-11-19",
+            "question": "这笔准备提前还的本金已经扣了吗？",
+            "detail": "借据本金三百二十万元，已申请提前归还八十万元，账面本金暂未调整。",
+            "materials": [
+              {
+                "id": "FIN-02-A",
+                "name": "提前还款申请.pdf",
+                "date": "2026-11-19",
+                "version": "银行收件联",
+                "status": "received",
+                "excerpt": "申请部分提前还款八十万元，利息另结。"
+              },
+              {
+                "id": "FIN-02-B",
+                "name": "银行同意函",
+                "date": null,
+                "version": "",
+                "status": "missing",
+                "excerpt": ""
+              }
+            ],
+            "history": [
+              {
+                "id": "FIN-02-H",
+                "date": "2026-12-02",
+                "actor": "出纳",
+                "action": "调取扣款明细",
+                "detail": "当天只有一笔正常扣息，本金没扣。"
+              },
+              {
+                "id": "FIN-02-PRE",
+                "date": "2026-11-28",
+                "actor": "资金主管",
+                "action": "递交申请",
+                "detail": "银行柜台收件后提示等审批结果，未给扣款日。"
+              }
+            ]
+          },
+          {
+            "id": "FIN-03",
+            "topic": "security",
+            "title": "关联仓履约保证与回购通知",
+            "owner": "法务部",
+            "amount": 90000000,
+            "status": "pending",
+            "date": "2026-11-20",
+            "question": "回购通知寄出后，谁来还关联仓那笔款？",
+            "detail": "保证函写明的上限为九十万元。回购通知的快递轨迹止于转投。",
+            "materials": [
+              {
+                "id": "FIN-03-A",
+                "name": "关联仓保证函.pdf",
+                "date": "2026-11-20",
+                "version": "盖章联",
+                "status": "received",
+                "excerpt": "仅覆盖北仓借据 B07 的本金，其他仓位合同另议。"
+              },
+              {
+                "id": "FIN-03-B",
+                "name": "回购通知签收联",
+                "date": null,
+                "version": "",
+                "status": "missing",
+                "excerpt": ""
+              }
+            ],
+            "history": [
+              {
+                "id": "FIN-03-H",
+                "date": "2026-12-03",
+                "actor": "法务助理",
+                "action": "查询投递进度",
+                "detail": "快递改投园区前台，没见签收人名字。"
+              }
+            ]
+          },
+          {
+            "id": "FIN-04",
+            "topic": "account",
+            "title": "设备款收款账户",
+            "owner": "结算组",
+            "amount": null,
+            "status": "received",
+            "date": "2026-11-21",
+            "question": "供应商改了开户行，付款的人知道吗？",
+            "detail": "设备商发来新版汇款指示，付款系统仍保留旧户。新版尚待电话复核。",
+            "materials": [
+              {
+                "id": "FIN-04-A",
+                "name": "收款资料.pdf",
+                "date": "2026-11-21",
+                "version": "更正页",
+                "status": "received",
+                "excerpt": "户名为青江制冷设备有限公司，开户行为西洄银行东堤支行，尾号六三。"
+              },
+              {
+                "id": "FIN-04-B",
+                "name": "回拨确认单",
+                "date": null,
+                "version": "",
+                "status": "missing",
+                "excerpt": ""
+              },
+              {
+                "id": "FIN-04-OLD",
+                "name": "收款资料.pdf",
+                "date": "2026-11-12",
+                "version": "已撤回初稿",
+                "status": "withdrawn",
+                "excerpt": "原指示列南堤支行，已由供应商通知撤回。"
+              }
+            ],
+            "history": [
+              {
+                "id": "FIN-04-H",
+                "date": "2026-12-04",
+                "actor": "复核岗",
+                "action": "比对收款信息",
+                "detail": "系统里还是南堤支行，付款批次已暂停。"
+              }
+            ]
+          },
+          {
+            "id": "FIN-05",
+            "topic": "cashflow",
+            "title": "仓储客户跨月回款",
+            "owner": "收入会计",
+            "amount": 42500000,
+            "status": "confirmed",
+            "date": "2026-11-22",
+            "question": "销售榜里的四十二万五是十一月到账的吗？",
+            "detail": "销售表按开单月统计。十月底开单，十一月收到首笔二十万元，其余十二月二日到账。",
+            "materials": [
+              {
+                "id": "FIN-05-A",
+                "name": "冷库客户销售榜.xlsx",
+                "date": "2026-11-22",
+                "version": "十月结算",
+                "status": "received",
+                "excerpt": "丰谷客户十月开单四十二万五千元，备注栏填分次收款。"
+              }
+            ],
+            "history": [
+              {
+                "id": "FIN-05-H",
+                "date": "2026-12-05",
+                "actor": "核销岗",
+                "action": "核对回款户名",
+                "detail": "两笔都由丰谷总部支付，第二笔二十二万五千元已核销。"
+              }
+            ]
+          },
+          {
+            "id": "FIN-06",
+            "topic": "authorization",
+            "title": "二期施工许可附页",
+            "owner": "工程部",
+            "amount": null,
+            "status": "pending",
+            "date": "2026-11-23",
+            "question": "月台雨棚怎么没算在冷库面积里？",
+            "detail": "二期施工证附页列冷库北楼。现场另外搭设的月台雨棚未在附页中单列。",
+            "materials": [
+              {
+                "id": "FIN-06-A",
+                "name": "北楼施工许可附件.pdf",
+                "date": "2026-11-23",
+                "version": "图审版",
+                "status": "received",
+                "excerpt": "本次工程为二期冷库北楼，施工图号 L2。"
+              },
+              {
+                "id": "FIN-06-B",
+                "name": "雨棚对应审批记录",
+                "date": null,
+                "version": "",
+                "status": "missing",
+                "excerpt": ""
+              }
+            ],
+            "history": [
+              {
+                "id": "FIN-06-H",
+                "date": "2026-12-06",
+                "actor": "现场工程师",
+                "action": "按图核对",
+                "detail": "北楼平面图画到卸货口为止，雨棚用的是另一套图号。"
+              }
+            ]
+          },
+          {
+            "id": "FIN-07",
+            "topic": "debt",
+            "title": "征信未结清借款与担保",
+            "owner": "财务部",
+            "amount": 320000000,
+            "status": "confirmed",
+            "date": "2026-11-24",
+            "question": "征信摘要里两栏余额都要算进公司借款吗？",
+            "detail": "借贷余额与旧借据为同一笔。担保栏为北仓履约保证，不重复计入借款。",
+            "materials": [
+              {
+                "id": "FIN-07-A",
+                "name": "征信摘要.pdf",
+                "date": "2026-11-30",
+                "version": "十一月末查询",
+                "status": "received",
+                "excerpt": "未结清借款一笔，余额三百二十万元。对外担保余额九十万元。"
+              }
+            ],
+            "history": [
+              {
+                "id": "FIN-07-H",
+                "date": "2026-12-07",
+                "actor": "财务经理",
+                "action": "勾对借据",
+                "detail": "借贷栏对应本公司旧借据，担保栏对应北仓 B07。"
+              }
+            ]
+          },
+          {
+            "id": "FIN-08",
+            "topic": "version",
+            "title": "项目代码与备案变更",
+            "owner": "项目组",
+            "amount": null,
+            "status": "received",
+            "date": "2026-11-25",
+            "question": "备案表上都是冷链项目，哪份是这次用的？",
+            "detail": "两期沿用园区简称，统一项目代码不同。二期变更仅调整冷库布局。",
+            "materials": [
+              {
+                "id": "FIN-08-A",
+                "name": "二期备案变更表.pdf",
+                "date": "2026-11-25",
+                "version": "布局调整稿",
+                "status": "received",
+                "excerpt": "北楼项目代码尾段为 LC-B，投资总额沿用原报数。"
+              }
+            ],
+            "history": [
+              {
+                "id": "FIN-08-H",
+                "date": "2026-12-08",
+                "actor": "报建员",
+                "action": "对照项目代码",
+                "detail": "一期尾段为 LC-A，新表对应二期。"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "edition": 3
+      }
+    },
+    {
+      "project": {
+        "schema_version": "nonlit-project/1",
+        "id": "dec12-compliance",
+        "domain": "compliance",
+        "project": "平桥外销收货核查",
+        "company": "平桥家纺供应链有限公司",
+        "counterparty": "清原集团审计部",
+        "contact": "唐青",
+        "reviewer": "邹遥",
+        "date": "2026-12-11",
+        "cutoff": "2026-12-08",
+        "amount": 3600000,
+        "rate": 4.35,
+        "years": 4,
+        "variant": "manufacturing",
+        "currency": "CNY"
+      },
+      "facts": {
+        "schema_version": "nonlit-facts/2",
+        "project_id": "dec12-compliance",
+        "origin": "synthetic-scenario",
+        "records": [
+          {
+            "id": "COM-01",
+            "topic": "vendor",
+            "title": "外协仓混批托盘",
+            "owner": "仓储部",
+            "amount": null,
+            "status": "pending",
+            "date": "2026-11-18",
+            "question": "外箱看不清的时候怎么知道里面混批了？",
+            "detail": "外协仓入库时整托扫描，抽检拆膜后发现内外箱批号不一致，已移至待验区。",
+            "materials": [
+              {
+                "id": "COM-01-A",
+                "name": "进仓记录.xlsx",
+                "date": "2026-11-28",
+                "version": "夜班导出",
+                "status": "received",
+                "excerpt": "托号 P17 外标 A，拆开后内侧四箱印 B。"
+              },
+              {
+                "id": "COM-01-B",
+                "name": "复验放行单",
+                "date": null,
+                "version": "",
+                "status": "missing",
+                "excerpt": ""
+              }
+            ],
+            "history": [
+              {
+                "id": "COM-01-H",
+                "date": "2026-12-01",
+                "actor": "收货班长",
+                "action": "拆托复点",
+                "detail": "外面十二箱都是 A，里面四箱是 B，合计十六箱。"
+              },
+              {
+                "id": "COM-01-PRE",
+                "date": "2026-11-28",
+                "actor": "仓管员",
+                "action": "移库",
+                "detail": "将原托推至隔离位 Q3，原托标签装袋保管。"
+              }
+            ]
+          },
+          {
+            "id": "COM-02",
+            "topic": "log",
+            "title": "重打托盘标签后的复扫",
+            "owner": "系统组",
+            "amount": null,
+            "status": "confirmed",
+            "date": "2026-11-19",
+            "question": "系统里看着入库两次，库存多了吗？",
+            "detail": "原托 P17 拆成两托。系统保留原扫码行及作废时间，库存仍为十六箱。",
+            "materials": [
+              {
+                "id": "COM-02-A",
+                "name": "扫码日志.xlsx",
+                "date": "2026-12-01",
+                "version": "含作废行",
+                "status": "received",
+                "excerpt": "P17 原行作废，P17A 十二箱、P17B 四箱，库位均为 Q3。"
+              }
+            ],
+            "history": [
+              {
+                "id": "COM-02-H",
+                "date": "2026-12-02",
+                "actor": "库存管理员",
+                "action": "复查实存",
+                "detail": "作废行在日志里可见，库存表只取拆出的两行。"
+              }
+            ]
+          },
+          {
+            "id": "COM-03",
+            "topic": "payment",
+            "title": "运费发票的价税合计",
+            "owner": "应付组",
+            "amount": 1060000,
+            "status": "received",
+            "date": "2026-11-20",
+            "question": "付款申请比对账表多六百元，哪里多了？",
+            "detail": "承运商对账表列不含税运费一万元。付款申请按含税金额填列，仍待审批。",
+            "materials": [
+              {
+                "id": "COM-03-A",
+                "name": "运费票面.pdf",
+                "date": "2026-11-20",
+                "version": "电子票",
+                "status": "received",
+                "excerpt": "金额一万元，税额六百元，价税合计一万零六百元。"
+              },
+              {
+                "id": "COM-03-B",
+                "name": "付款审批结果",
+                "date": null,
+                "version": "",
+                "status": "missing",
+                "excerpt": ""
+              }
+            ],
+            "history": [
+              {
+                "id": "COM-03-H",
+                "date": "2026-12-03",
+                "actor": "应付会计",
+                "action": "核对票号",
+                "detail": "申请上只有一张票，六百元单列在税额栏。"
+              }
+            ]
+          },
+          {
+            "id": "COM-04",
+            "topic": "training",
+            "title": "收货培训与到货检验",
+            "owner": "质量部",
+            "amount": null,
+            "status": "completed",
+            "date": "2026-11-21",
+            "question": "新同事什么时候能给货物放行？",
+            "detail": "当次培训已结束。新人可签点数单，检验放行仍由质检岗签字。",
+            "materials": [
+              {
+                "id": "COM-04-A",
+                "name": "收货培训签到附页.pdf",
+                "date": "2026-11-21",
+                "version": "补训签字版",
+                "status": "received",
+                "excerpt": "补训课目为合同编号、送货批号及检验报告的对应方法。"
+              }
+            ],
+            "history": [
+              {
+                "id": "COM-04-H",
+                "date": "2026-12-04",
+                "actor": "质检员",
+                "action": "跟班抽查",
+                "detail": "补训人员能找出合同编号，放行栏由当班质检员签字。"
+              }
+            ]
+          },
+          {
+            "id": "COM-05",
+            "topic": "ordinary",
+            "title": "自提仓储计费",
+            "owner": "物流部",
+            "amount": 0,
+            "status": "completed",
+            "date": "2026-11-22",
+            "question": "那辆自提车过了零点才出去，仓库收了多少？",
+            "detail": "车辆在免仓期最后一天进闸，次日出闸，仓库按入闸时点核对后确认费用为零。",
+            "materials": [
+              {
+                "id": "COM-05-A",
+                "name": "自提结算单.xlsx",
+                "date": "2026-11-22",
+                "version": "月末对账",
+                "status": "received",
+                "excerpt": "车次 C09，入闸二十三时四十分，出闸次日零时二十分。"
+              }
+            ],
+            "history": [
+              {
+                "id": "COM-05-H",
+                "date": "2026-12-05",
+                "actor": "调度员",
+                "action": "复查计费",
+                "detail": "仓库按进闸时间截单，账单上这车没有仓储费。"
+              }
+            ]
+          },
+          {
+            "id": "COM-06",
+            "topic": "authorization",
+            "title": "报关单位备案变更",
+            "owner": "关务组",
+            "amount": null,
+            "status": "pending",
+            "date": "2026-11-23",
+            "question": "那张打印表能看出变更已经办完了吗？",
+            "detail": "报关单位提交名称变更申请。表头打印时间与回执受理时间不同。",
+            "materials": [
+              {
+                "id": "COM-06-A",
+                "name": "报关备案表.pdf",
+                "date": "2026-11-23",
+                "version": "打印件",
+                "status": "received",
+                "excerpt": "申请类型勾选备案信息变更，表尾有经办签名。"
+              },
+              {
+                "id": "COM-06-B",
+                "name": "变更办结回执",
+                "date": null,
+                "version": "",
+                "status": "missing",
+                "excerpt": ""
+              }
+            ],
+            "history": [
+              {
+                "id": "COM-06-H",
+                "date": "2026-12-06",
+                "actor": "关务经办",
+                "action": "登录平台",
+                "detail": "进度栏显示受理中，尚未看到办结时间。"
+              }
+            ]
+          },
+          {
+            "id": "COM-07",
+            "topic": "version",
+            "title": "经营者英文名称",
+            "owner": "单证组",
+            "amount": null,
+            "status": "confirmed",
+            "date": "2026-11-24",
+            "question": "两张出口单上的英文抬头怎么差一个字母？",
+            "detail": "旧单沿用手录简称。登记表与新版开票资料中的英文名称一致。",
+            "materials": [
+              {
+                "id": "COM-07-A",
+                "name": "名称对照.xlsx",
+                "date": "2026-11-24",
+                "version": "复核件",
+                "status": "received",
+                "excerpt": "登记表拼写为 PINGQIAO，旧单少了末尾的字母 O。"
+              }
+            ],
+            "history": [
+              {
+                "id": "COM-07-H",
+                "date": "2026-12-07",
+                "actor": "单证员",
+                "action": "更正样张",
+                "detail": "已重新打印，复查时抬头与登记表一致。"
+              }
+            ]
+          },
+          {
+            "id": "COM-08",
+            "topic": "access",
+            "title": "夜班考勤和调班",
+            "owner": "值班主管",
+            "amount": null,
+            "status": "pending",
+            "date": "2026-11-25",
+            "question": "门禁显示白班工号夜里进了仓，当时谁值班？",
+            "detail": "临时调班经班长同意，门禁保留原工号。纸质调班单缺接班人签名。",
+            "materials": [
+              {
+                "id": "COM-08-A",
+                "name": "夜班考勤.xlsx",
+                "date": "2026-11-25",
+                "version": "门禁导出",
+                "status": "received",
+                "excerpt": "工号 D12 于夜班交接前刷卡，排班表原列白班。"
+              },
+              {
+                "id": "COM-08-B",
+                "name": "签字调班单",
+                "date": null,
+                "version": "",
+                "status": "missing",
+                "excerpt": ""
+              }
+            ],
+            "history": [
+              {
+                "id": "COM-08-H",
+                "date": "2026-12-08",
+                "actor": "班组文员",
+                "action": "查对纸质排班",
+                "detail": "班长在空白处写了换班，接班人那格还空着。"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "edition": 3
+      }
+    }
+  ]
+}
