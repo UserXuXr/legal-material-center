@@ -25,8 +25,8 @@ export default function App(){
   async function stage(request,autoRevision=false){
     if(request?.schema_version==='nonlit-compose-batch/2'){
       setNotice('正在按各案事实底稿合成正文并检查重复内容…');
-      const {libraryRequest}=await import('../nonlit/LibraryPanel.jsx');
-      const result=await libraryRequest('compose',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(request)});request=result.batch;
+      const {composeCase}=await import('../nonlit/compose-client.js');
+      const result=await composeCase(request);request=result.batch;
     }
     if(autoRevision)await assignRevisions(request,await store.get(request.batch_id));
     const result=await runner.stage(request);setCurrent(result);setSource(json(request));setSelected('');

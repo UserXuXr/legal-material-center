@@ -1,19 +1,21 @@
 import React,{useEffect,useState} from 'react';
 import {DOMAINS} from './model.js';
 
-const API='/__nonlit_library/';
+import {onlineMode,localRequest as libraryRequest} from './compose-client.js';
+import PublicPanel from './PublicPanel.jsx';
 const extractionLabel={ok:'文本层可读',partial:'文本层部分提取',needs_ocr:'扫描件待OCR',image_only:'图像原件待OCR',ocr_partial:'已OCR指定页，待逐段核对',ocr_reviewed_partial:'已OCR指定页并核对选段',unsupported:'保留原件，暂不支持提取',error:'提取失败'};
-export async function libraryRequest(route,options={}){
- const response=await fetch(API+route,options);let data;try{data=await response.json();}catch{throw Error('本地素材库接口未连接。请使用本地开发服务。');}
- if(!response.ok)throw Error(data.error||'素材库读取失败');return data;
-}
 export function useLibrary(){
  const [stats,setStats]=useState(null),[profiles,setProfiles]=useState([]),[error,setError]=useState(''),[revision,setRevision]=useState(0);
- useEffect(()=>{let active=true;Promise.all([libraryRequest('stats'),libraryRequest('profiles')]).then(([s,p])=>{if(active){setStats(s);setProfiles(p.profiles);setError('');}}).catch(e=>{if(active)setError(e.message);});return()=>{active=false;};},[revision]);
+ useEffect(()=>{let active=true;
+ const load=onlineMode?import('./browser-library.js').then(m=>m.publicLibrary()).then(({units})=>[{writing:{units:units.length}},units]):Promise.all([libraryRequest('stats'),libraryRequest('profiles')]);
+ load.then(([s,p])=>{if(active){setStats(s);setProfiles(p.profiles);setError('');}}).catch(e=>{if(active)setError(e.message);});return()=>{active=false;};},[revision]);
  return {stats,profiles,error,reload:()=>setRevision(r=>r+1)};
 }
 
-export default function LibraryPanel({library,domain,chosen,onChoose}){
+export default function LibraryPanel(props){
+ return onlineMode?<PublicPanel {...props}/>:<LocalPanel {...props}/>;
+}
+function LocalPanel({library,domain,chosen,onChoose}){
  const [q,setQ]=useState(''),[family,setFamily]=useState(''),[filterDomain,setDomain]=useState(domain),[disposition,setDisposition]=useState('included'),[offset,setOffset]=useState(0),[result,setResult]=useState({items:[],total:0}),[detail,setDetail]=useState(null),[error,setError]=useState(''),[busy,setBusy]=useState(false),[revision,setRevision]=useState(0);
  const [editFamily,setEditFamily]=useState(''),[editDomains,setEditDomains]=useState([]),[note,setNote]=useState('');
  useEffect(()=>{setDomain(domain);setOffset(0);},[domain]);

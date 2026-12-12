@@ -1,10 +1,18 @@
-# 非诉正文合成（本地版）
+# 非诉正文合成
 
-运行 `npm run dev:nonlit`，打开 `http://127.0.0.1:3017/nonlit/`。批量入口为 `/batch/`。仅本地开发，未更新线上。
+运行 `npm run dev:nonlit`，打开 `http://127.0.0.1:3017/nonlit/`。批量入口为 `/batch/`。开发环境连接私有素材库。
 
 本版按案件事实底稿和素材正文适配访谈、邮件、书面答复、资料请求、交易及合规记录、明细表。三个门类仍为并购、融资、合规监管；分类沿用15个通用品类，不细分任务阶段。
 
-## 正文从哪里来
+## 正式网站
+
+静态站点在浏览器内按逐案事实合成单案和批量文书。进入 [非诉材料合成](https://www.defiuris.com/legal-material-center/nonlit/) 可检索并优先选用写法，[批量制作](https://www.defiuris.com/legal-material-center/batch/) 可载入三案示例或导入事实清单。草稿和批次分别保存在当前浏览器的 localStorage 与 IndexedDB。
+
+网站只使用 `online/nonlit/writing.json` 中经过复核的脱敏写法及适用条件。制作记录的来源名以“公开写法”开头，摘要和偏移指向公开写法本身。真实原件、复核摘录、文件名、原件哈希、标注和管理界面保留在本地。实际案件的导出包仍可能包含使用者填写的敏感信息。
+
+更新公开写法时，在本机运行 `node tools/export-nonlit-public.mjs <本地库路径>`，检查 `work/pages/writing.json` 后再更新网站文件。发布工作流不读取私有库。执行 `node tests/nonlit-pages.mjs` 可在禁用网络请求的条件下核验单案和批量合成。
+
+## 本地正文来源
 
 首次配置时，运行以下命令建立空库。将本地库的绝对路径写入 `local_data/nonlit-library-location.json`，格式为 `{"root":"/absolute/path/to/inbox/library"}`。已有素材库只需配置路径。原件、复核数据和实际制件记录不随代码发布。GitHub Pages 不提供本地合成接口。
 
@@ -24,7 +32,7 @@ python3 -I tools/curate-nonlit-authoring.py inbox/library
 
 file、file_version 和 excerpt 取自同一份含摘录的有效回件，优先使用日期最新的一份。actor、action_date、action 和 action_note 对应最近一次经办记录。missing 只列未取得的材料。缺少引用值时跳过该写法。邮件日期取事项和关联记录的最晚日期，示例邮件时刻和邮箱是模拟值。政策稿不附个案材料，调查记录按日期列出经办过程。
 
-批量页的“载入业务细节三案示例”使用 `online/public/examples/nonlit-review-batch.json`。示例均为虚构，需要本机配置好相应文种的复核库。单独运行 `node tests/nonlit-review.mjs` 可使用合成测试数据验证匹配逻辑。完整正文端到端测试还需要本地复核语料。
+批量页的“载入业务细节三案示例”使用 `online/public/examples/nonlit-review-batch.json`。示例均为虚构。开发模式使用本机复核库，网站使用脱敏写法。单独运行 `node tests/nonlit-review.mjs` 可使用合成测试数据验证匹配逻辑。完整正文端到端测试还需要本地复核语料。
 
 ## 事实及篇幅
 
