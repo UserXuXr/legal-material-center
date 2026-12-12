@@ -4,6 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "test:nonlit-body": "node tests/nonlit-body.mjs",
+    "test:nonlit-library": "node tests/nonlit-library.mjs",
+    "test:nonlit": "node tests/nonlit.mjs",
+    "dev:nonlit": "vite --host 127.0.0.1 --port 3017 --strictPort",
     "build": "node tools/prepare-scan-assets.mjs && node tools/export-batch-schema.mjs && tsx tools/export-due-diligence-examples.mjs && node tools/export-material-examples.mjs && vite build",
     "dev": "node tools/prepare-scan-assets.mjs && vite --host 127.0.0.1 --port 3016 --strictPort",
     "test": "node tests/online.mjs && node tests/contracts.mjs && tsx tests/phase1.mjs && tsx tests/phase2.mjs && npm run test:collector && npm run test:materials && npm run test:screenshots && npm run test:scans",

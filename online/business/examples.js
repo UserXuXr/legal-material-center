@@ -54,6 +54,10 @@ export function exampleBusiness(kind) {
     basis: "截至制表日已签合同、已收到单据及项目组业务登记；空白表示资料未载，不表示不存在。",
   };
   definition.fields.forEach(([k]) => (d.fields[k] = common[k] || "未载明"));
+  if (kind === "nonlit-record") {
+    d.fields = {project:"辰澜业务收购",issuer:customer,recipient:"交易项目组",date:"2026-09-25",version:"工作稿1.0",status:"尚未确认",scope:"截至形成日实际提供的材料"};
+    d.blocks = [heading("资料提供及核对范围"),para("本记录据已收到的合同、台账和项目沟通整理。附件未实际提供的事项继续列为待补，不将文件名作为已经审阅的证明。"),table(["事项","目前记录","待补材料"],[["交付范围","按已提供目录核对","相关原始附件及确认记录"]])];
+  }
   if (kind === "order") {
     d.title = "运维平台升级项目订单";
     d.fields.number = "CL-PO-0901";

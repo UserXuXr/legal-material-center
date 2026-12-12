@@ -186,7 +186,7 @@ export default function App() {
         <a href={import.meta.env.BASE_URL}>← 素材中心</a>
         <div>
           <h1>业务文书</h1>
-          <p>合同履行 · 访谈邮件 · 业务台账</p>
+          <p>合同履行 · 访谈邮件 · 业务台账 · <a href={import.meta.env.BASE_URL+'nonlit/'}>非诉成套合成</a></p>
         </div>
         <div className="buttons">
           <button onClick={() => file.current.click()}>导入方案</button>
@@ -224,7 +224,7 @@ export default function App() {
       <div className="studio">
         <aside>
           <h2>新建材料</h2>
-          {["合同履行", "沟通与说明"].map((group) => (
+          {["合同履行", "沟通与说明", "非诉材料"].map((group) => (
             <section key={group}>
               <h3>{group}</h3>
               {definitions

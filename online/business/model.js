@@ -2,6 +2,10 @@ import { cleanTable, wordBytes } from "../shared/word.js";
 export const BUSINESS_SCHEMA = "business-document/1";
 export const definitions = [
   {
+    id: "nonlit-record", title: "非诉交易与合规材料", group: "非诉材料",
+    fields: [["project", "项目名称"], ["issuer", "编制或出具方"], ["recipient", "接收方"], ["date", "形成日期", "date"], ["version", "文件版本"], ["status", "确认状态"], ["scope", "资料范围"]],
+  },
+  {
     id: "order",
     title: "项目订单",
     group: "合同履行",
@@ -336,7 +340,7 @@ export function cleanBusiness(input) {
   if (JSON.stringify(d).length > 3_000_000) throw Error("业务文书超过3MB，请分批制作");
   return d;
 }
-export const formatsFor = (d) => (d.kind === "ledger" ? ["docx", "xlsx", "csv"] : ["docx"]);
+export const formatsFor = (d) => (d.kind === "ledger" ? ["docx", "xlsx", "csv"] : ["docx", "pdf"]);
 export const displayCell = (value, column) =>
   value === null || value === undefined
     ? ""
@@ -396,9 +400,13 @@ export function businessBlocks(input) {
     });
   return out;
 }
-export async function businessFile(input, format) {
+export async function businessFile(input, format, dependencies = {}) {
   const d = cleanBusiness(input);
   if (!formatsFor(d).includes(format)) throw Error("本类业务文书不支持" + format);
+  if (format === "pdf") {
+    const { businessPDF } = await import("./pages.js");
+    return (await businessPDF(d, dependencies)).blob;
+  }
   if (format === "docx")
     return new Blob(
       [

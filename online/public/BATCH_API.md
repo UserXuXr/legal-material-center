@@ -1,6 +1,16 @@
 # Reference 管线与工作台对接
 
-当前版本为 1.2.0，`/batch/` 供五类制件引擎共用。第二批尽调材料与接入说明见仓库根目录 `PHASE2_HANDOFF.md`。原有单份编辑页面、方案 JSON 和 localStorage 键继续保留。财务、权属页面的整批按钮会将当前方案送入批量入口。
+## 本地非诉正文合成
+
+批量页可直接导入 `nonlit-compose-batch/2` 案件清单，或调用 `compose_nonlit_batch`。每案提供 project、facts、options及可选keys。多案必须逐案提供 `nonlit-facts/2` 事实底稿，不按名称批量复制示例。示例为 `examples/nonlit-body-batch.json`，页面有“载入非诉正文示例”。
+
+`POST /__nonlit_library/compose` 使用已定位的素材正文写法适配事实，返回冻结的 `material-batch/1` business输入，再调用原有制作流程。离线也可执行 `node tools/compose-nonlit-batch.mjs 案件清单.json 输出.batch.json`。此功能当前仅在本地服务提供，线上静态站点未部署素材服务。
+
+原句位置变化即停止适配；主体、金额、日期和状态绑定逐案底稿。正文按相关事项展开，不补固定字数或行数。作者包另有 `非诉正文来源与事实.json`，业务材料包仍仅包含原生文件。细则见根目录 `NONLIT.md`。
+
+facts.records可带materials（逐件id、name、date、version、status、excerpt）与history（逐条id、date、actor、action、detail）。未知原件日期用null；未取得件status=missing且excerpt为空。当前示例包含原件版本、摘录及历史动作，编译后分别进入对应业务文书和台账；不会自动声称这些文件已作为邮件附件发送。
+
+`/batch/` 沿用 `material-batch/1` 协议，供现有制件引擎共用。第二批尽调材料与接入说明见仓库根目录 `PHASE2_HANDOFF.md`。原有单份编辑页面、方案JSON和localStorage键继续保留。
 
 当前协议是 `material-batch/1`，以页面 `get_capabilities` 返回的实际能力和 `reference-workbench-v1.schema.json` 为准。此前优化方案中的 `workbench-batch/2.0-proposal` 是设计示例，不能直接导入。
 
@@ -40,7 +50,7 @@
 - contracts：`{draft}`，draft 是合同 schema 1 完整案件快照，包含 template、clauses、values 等。新增九类软件服务与经营合同，正文及附件采用可编辑段落和真实 Word 表格。仅支持 DOCX；不要规划工作台直接输出合同 PDF。需要 PDF 时由 Pipeline 按已核对 DOCX 另行转换并记录来源哈希。
 - certificates：`{project}`，project 是企业证照 version 1 方案。支持 PDF、PNG、SVG；保留日期匹配和未载字段规则。新增高新、ITSS、SPCA、知识产权管理体系及等保备案五种通用合成证明版，具体版式覆盖以 capabilities 的 scope_notes 为准。
 
-- business：`{document}`，document 为 `business-document/1`。普通文书支持 DOCX；台账支持 XLSX、CSV 和 DOCX。字段、表格、问答及邮件均可编辑。金额字段使用整数分，导出的表格显示元。未载金额保存为空值，不补零。
+- business：`{document}`，document 为 `business-document/1`。普通文书支持 DOCX 与可检索PDF；台账支持 XLSX、CSV 和 DOCX。字段、表格、问答及邮件均可编辑。金额字段使用整数分，导出的表格显示币种单位。未载金额保存为空值，不补零。`nonlit-record`用于非诉交易及合规记录；`/nonlit/`可合成三个门类的材料组。下述native CLI仍提供Word和台账，PDF经浏览器或渲染适配器导出。
 
 XLSX/CSV 与同件其他格式共用文档身份。权属和证照仍不支持 XLSX。当前 Reference 的普通文书和台账可调用仓库自带工具：
 
