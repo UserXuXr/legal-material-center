@@ -1,3 +1,4 @@
+import {tonePattern,toneSeed} from './tone.js';
 import {buildPack,batchRequest,cleanProject} from './model.js';
 import {cleanBusiness,businessBlocks} from '../business/model.js';
 import {defaultFacts,cleanFacts,bindings,factsDigest,states} from './body-facts.js';
@@ -22,7 +23,8 @@ export function cleanBodyGeneration(g){
   if(!/^[a-f0-9]{64}$/.test(d.document_hash))throw Error('正文冻结校验值无效');
   return {document_id:d.document_id,after_chars,document_hash:d.document_hash,edited:d.edited===true,fragments};
  });
- return {mode:g.mode,density:g.density==='standard'?'standard':'raw',edition:g.edition,facts_hash:g.facts_hash,corpus_hash:g.corpus_hash,documents,quality:g.quality&&typeof g.quality==='object'?{errors:Array.isArray(g.quality.errors)?g.quality.errors.slice(0,100).map(String):[],warnings:Array.isArray(g.quality.warnings)?g.quality.warnings.slice(0,100).map(String):[]}: {errors:[],warnings:[]}};
+ if(g.tone_seed!==undefined&&!Number.isInteger(g.tone_seed))throw Error('语气种子无效');
+ return {mode:g.mode,...(g.tone_seed===undefined?{}:{tone_seed:toneSeed(g.tone_seed)}),density:g.density==='standard'?'standard':'raw',edition:g.edition,facts_hash:g.facts_hash,corpus_hash:g.corpus_hash,documents,quality:g.quality&&typeof g.quality==='object'?{errors:Array.isArray(g.quality.errors)?g.quality.errors.slice(0,100).map(String):[],warnings:Array.isArray(g.quality.warnings)?g.quality.warnings.slice(0,100).map(String):[]}: {errors:[],warnings:[]}};
 }
 
 function render(pattern,values){
@@ -41,6 +43,7 @@ function sourceEligible(u,kind,p,r,values){
 export async function composeBodyPack(input,corpus,options={}){
  const p=cleanProject(input),facts=options.facts?cleanFacts(options.facts,p):defaultFacts(p),edition=options.edition||1;
  if(!Number.isInteger(edition)||edition<1||edition>9999||!corpus?.units?.length||!/^[a-f0-9]{64}$/.test(corpus.hash))throw Error('正文素材或轮换批次无效');
+ const seed=toneSeed(options.tone_seed);
  const plan=buildPack(p),used=new Map(),usedInDocument=new Map(),usedText=new Set(),meta=[],records=facts.records;
  const requested=options.keys||plan.documents.map(docKey);
  if(!Array.isArray(requested)||!requested.length||requested.some(k=>!plan.documents.some(d=>docKey(d)===k))||new Set(requested).size!==requested.length)throw Error('所选非诉文种无效或重复');
@@ -52,8 +55,9 @@ export async function composeBodyPack(input,corpus,options={}){
   const localUsed=usedInDocument.get(docId)||new Map();
   const preferred=new Set(options.chosen||[]),score=u=>(localUsed.get(u.id)||0)*1000+(used.get(u.id)||0)*3-(preferred.has(u.source_id)?30:u.preferred?1:0)-(u.topics.includes(r.topic)?8:0)-(u.domains.includes(p.domain)?3:0)-(u.match_any?18:0);
   const ordered=[...candidates].sort((a,b)=>score(a)-score(b)||hash(p.id+docId+r.id+edition+a.id+role)-hash(p.id+docId+r.id+edition+b.id+role));
-  const unit=ordered.find(u=>role==='basis'||!usedText.has(render(u.pattern,values)));if(!unit)throw Error('正文素材已不足以避免整段重复：'+docId+' / '+r.id);
-  const text=render(unit.pattern,values);
+  const phrase=u=>render(tonePattern(u.pattern,kind,seed,p.id,u.voice,r.id),values);
+  const unit=ordered.find(u=>role==='basis'||!usedText.has(phrase(u)));if(!unit)throw Error('正文素材已不足以避免整段重复：'+docId+' / '+r.id);
+  const text=phrase(unit);
   usedText.add(text);used.set(unit.id,(used.get(unit.id)||0)+1);localUsed.set(unit.id,(localUsed.get(unit.id)||0)+1);usedInDocument.set(docId,localUsed);
   trace.push({unit_id:unit.id,source_id:unit.source_id,name:unit.source_name,source_start:unit.source_start,quote_sha256:unit.quote_sha256,record_id:r.id,role});return {text,unit};
  };
@@ -118,7 +122,7 @@ export async function composeBodyPack(input,corpus,options={}){
  if(index){index.columns=[{key:'name',label:'本轮文件',type:'text',width:60},{key:'format',label:'格式',type:'text',width:15},{key:'status',label:'提供范围',type:'text',width:30}];index.rows=documents.map(d=>({name:d.title,format:d.kind==='ledger'?'Excel':'Word / PDF',status:d.id===index.id?'本目录':'本轮生成，正文所述待补原件不计作已随附'}));Object.assign(meta.find(m=>m.document_id===index.id),{after_chars:chars(index),document_hash:await digest(index)});}
  const quality=checkBodyPack({project:p,documents,facts},corpus);
  if(quality.errors.length)throw Error('正文检查未通过：'+quality.errors.join('；'));
- const generation=cleanBodyGeneration({mode:'library-body/2',density:options.density,edition,facts_hash:await factsDigest(p,facts),corpus_hash:corpus.hash,documents:meta,quality});
+ const generation=cleanBodyGeneration({mode:'library-body/2',tone_seed:seed,density:options.density,edition,facts_hash:await factsDigest(p,facts),corpus_hash:corpus.hash,documents:meta,quality});
  return {project:p,documents,facts,generation};
 }
 
@@ -137,15 +141,16 @@ export function checkBodyPack(pack,corpus){
 
 export function bodyBatchRequest(pack,keys){
  const ids=keys?pack.documents.filter(d=>keys.includes(docKey(d))).map(d=>d.id):pack.documents.map(d=>d.id),batch=batchRequest(pack,ids);
- for(const d of batch.documents)d.payload.authoring={schema_version:'nonlit-body-authoring/2',project:pack.project,project_id:pack.project.id,facts_hash:pack.generation.facts_hash,corpus_hash:pack.generation.corpus_hash,facts:pack.facts,document:pack.generation.documents.find(m=>m.document_id===d.document_id)};
+ for(const d of batch.documents)d.payload.authoring={schema_version:'nonlit-body-authoring/2',project:pack.project,project_id:pack.project.id,edition:pack.generation.edition,...(pack.generation.tone_seed===undefined?{}:{tone_seed:pack.generation.tone_seed}),facts_hash:pack.generation.facts_hash,corpus_hash:pack.generation.corpus_hash,facts:pack.facts,document:pack.generation.documents.find(m=>m.document_id===d.document_id)};
  return batch;
 }
 export async function composeBodyBatch(request,corpus){
  if(!request||request.schema_version!=='nonlit-compose-batch/2'||!Array.isArray(request.cases)||request.cases.length<1||request.cases.length>30||!/^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$/.test(request.batch_id)||typeof request.name!=='string'||!request.name.trim()||request.name.length>150)throw Error('非诉案件合成清单无效；每批1至30个case');
+ const batchSeed=toneSeed(request.tone_seed);
  const ids=new Set(),factSignatures=new Set(),packs=[],documents=[];
  for(const entry of request.cases){const project=cleanProject(entry.project);if(ids.has(project.id))throw Error('case编号重复，不能覆盖同一case');ids.add(project.id);
   if(request.cases.length>1&&!entry.facts)throw Error('多case批量合成需逐案提供事实底稿，不能仅替换名称复制示例案件');
-  const pack=await composeBodyPack(project,corpus,{...entry.options,facts:entry.facts,keys:entry.keys});
+  const pack=await composeBodyPack(project,corpus,{tone_seed:batchSeed,...entry.options,facts:entry.facts,keys:entry.keys});
   const signature=JSON.stringify(pack.facts.records.map(r=>[r.topic,r.title,r.status,r.detail,(r.materials||[]).map(m=>[m.name,m.version,m.status,m.excerpt]),(r.history||[]).map(h=>[h.actor,h.action,h.detail])]));if(factSignatures.has(signature))throw Error('多case事实事项完全相同，仅换名称或数字不能视为不同案件；请补充业务事实');factSignatures.add(signature);
   packs.push(pack);documents.push(...bodyBatchRequest(pack).documents);
  }
