@@ -75,3 +75,9 @@ Word/PDF与Excel复用既有业务制件引擎。普通融资测算仍在单案�
 扫描件可用 `tools/local-reference-ocr.swift` 编译本地Apple Vision程序，再由 `tools/ocr-nonlit-reference.py --library ... --plan ... --executable ... --work ...` 对显式页码执行OCR。选用原句前应核对相应扫描页。OCR只更新派生文本层，保留原件哈希、页码和选段复核记录；不宣称整库或整份长PDF已完成OCR。
 
 验证：`npm run test:nonlit-body`、`npm run test:nonlit`、`npm run test:nonlit-library`、`npm test`、`npm run build`。正文测试实际检查素材变化改变正文、少事项不补齐、冻结事实跨轮一致、来源串入、重复事实拦截、HTTP接口、原文失效停止、原生Word/PDF/Excel及批量作者包。产物在 `work/body-qa/`。
+
+## 段落写法与语气种子
+
+单案的语气种子留空时，每次合成自动选取新值。用“沿用本次种子和轮次”保留当前写法轮次，输入另一个整数即可比较语气。批量合成清单可在顶层填写 `tone_seed`，范围为 0 至 4294967295。每案的 `options.tone_seed` 优先于页面输入和清单的批次设置。批量入口再次制作已保存的文件时沿用原正文。
+
+同一版程序和写法库、同一项目与底稿、文种、偏好、轮次和种子可复现相同的自动正文。种子写入生成记录。语气变化只作用于写法里的固定文字，随后才填入事实及原始摘录。访谈和邮件允许较明显的口吻差异，正式文种只在部分措辞上轮换。台账数据、引文和提问保持原样。同一段在不同种子下也可能选到相同表达。
